@@ -104,6 +104,7 @@ THURSDAY = 3
 # (lang, utterance, date the utterance names, index of the weekday it names or None).
 # Dates are the next occurrence after the pinned Saturday, 2026-10-17.
 CHRONOLOGIA_1682 = [
+    ("ru-RU", "Новый год выпадет на четверг?", date(2027, 1, 1), THURSDAY),
     ("es-ES", "san valentín cae en jueves este año", date(2027, 2, 14), THURSDAY),
     ("es-CO", "san valentín cae en jueves este año", date(2027, 2, 14), THURSDAY),
     ("it-IT", "Capodanno cadrà di giovedì?", date(2027, 1, 1), THURSDAY),
@@ -116,7 +117,6 @@ OTHER_DAY_QUESTIONS = [
     ("gl-ES", "o Día da Nai cae en xoves?", date(2027, 5, 2), THURSDAY),
     ("pt-BR", "o dia de Ano Novo vai cair numa quinta-feira", date(2027, 1, 1), THURSDAY),
     ("pt-PT", "o Dia de Ano Novo vai calhar a uma quinta-feira", date(2027, 1, 1), THURSDAY),
-    ("ru-RU", "Новый год выпадет на четверг?", date(2027, 1, 1), THURSDAY),
     ("sv-SE", "blir nyårsafton en torsdag", date(2026, 12, 31), THURSDAY),
     ("sv-FI", "blir nyårsafton en torsdag", date(2026, 12, 31), THURSDAY),
     ("pt-BR", "1º de janeiro cai numa quinta-feira", date(2027, 1, 1), THURSDAY),
