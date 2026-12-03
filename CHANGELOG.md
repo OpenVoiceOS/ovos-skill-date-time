@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.13.0a2](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.13.0a2) (2026-12-03)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.13.0a1...1.13.0a2)
+
+**Merged pull requests:**
+
+- chore: speak pt-BR through chronologia 0.45.12a1 [\#514](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/514) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: stop time\_until catching non-date questions [\#509](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/509) ([mikejgray](https://github.com/mikejgray))
+
 ## [1.13.0a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.13.0a1) (2026-11-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.12.4a3...1.13.0a1)
@@ -307,25 +316,13 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.9a10...1.10.9a11)
 
-**Merged pull requests:**
-
-- translate\(de-DE\): update is\_leap\_year.intent [\#401](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/401) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
-
 ## [1.10.9a10](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.10.9a10) (2026-09-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.9a9...1.10.9a10)
 
-**Merged pull requests:**
-
-- translate\(de-DE\): update what\_day\_is\_it.intent [\#402](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/402) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
-
 ## [1.10.9a9](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.10.9a9) (2026-09-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.9a8...1.10.9a9)
-
-**Merged pull requests:**
-
-- translate\(de-DE\): update what\_month\_is\_it.intent [\#403](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/403) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
 
 ## [1.10.9a8](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.10.9a8) (2026-09-28)
 
