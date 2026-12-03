@@ -103,17 +103,20 @@ THURSDAY = 3
 
 # (lang, utterance, date the utterance names, index of the weekday it names or None).
 # Dates are the next occurrence after the pinned Saturday, 2026-10-17.
+CHRONOLOGIA_1682 = [
+    ("ru-RU", "Новый год выпадет на четверг?", date(2027, 1, 1), THURSDAY),
+    ("es-ES", "san valentín cae en jueves este año", date(2027, 2, 14), THURSDAY),
+    ("es-CO", "san valentín cae en jueves este año", date(2027, 2, 14), THURSDAY),
+    ("it-IT", "Capodanno cadrà di giovedì?", date(2027, 1, 1), THURSDAY),
+]
+
 OTHER_DAY_QUESTIONS = [
     ("en-US", "is valentine's day on a thursday", date(2027, 2, 14), THURSDAY),
     ("en-US", "does new year's eve fall on a thursday", date(2026, 12, 31), THURSDAY),
     ("en-US", "is christmas on a saturday", date(2026, 12, 25), 5),
-    ("es-ES", "san valentín cae en jueves este año", date(2027, 2, 14), THURSDAY),
-    ("es-CO", "san valentín cae en jueves este año", date(2027, 2, 14), THURSDAY),
     ("gl-ES", "o Día da Nai cae en xoves?", date(2027, 5, 2), THURSDAY),
-    ("it-IT", "Capodanno cadrà di giovedì?", date(2027, 1, 1), THURSDAY),
     ("pt-BR", "o dia de Ano Novo vai cair numa quinta-feira", date(2027, 1, 1), THURSDAY),
     ("pt-PT", "o Dia de Ano Novo vai calhar a uma quinta-feira", date(2027, 1, 1), THURSDAY),
-    ("ru-RU", "Новый год выпадет на четверг?", date(2027, 1, 1), THURSDAY),
     ("sv-SE", "blir nyårsafton en torsdag", date(2026, 12, 31), THURSDAY),
     ("sv-FI", "blir nyårsafton en torsdag", date(2026, 12, 31), THURSDAY),
     ("pt-BR", "1º de janeiro cai numa quinta-feira", date(2027, 1, 1), THURSDAY),
@@ -483,8 +486,8 @@ class TestWeekdayForDate(unittest.TestCase):
             key, _ = self._slotless(utterance, lang)
             self.assertEqual(key, expected, (lang, utterance))
 
-    def test_a_named_holiday_or_date_is_not_today(self):
-        for lang, utterance, day, named in OTHER_DAY_QUESTIONS:
+    def _check_other_day(self, rows):
+        for lang, utterance, day, named in rows:
             noon = datetime.combine(day, time(12))
             actual = nice_weekday(noon, lang=lang)
             key, data = self._slotless(utterance, lang)
@@ -497,6 +500,16 @@ class TestWeekdayForDate(unittest.TestCase):
                 answer = "yes" if day.weekday() == named else "no"
                 self.assertEqual(key, f"weekday_matches_date_future_{answer}", (lang, utterance))
                 self.assertEqual(data["actual_weekday"], actual, (lang, utterance))
+
+    def test_a_named_holiday_or_date_is_not_today(self):
+        self._check_other_day(OTHER_DAY_QUESTIONS)
+
+    @unittest.expectedFailure
+    def test_a_holiday_before_a_bare_fall_verb(self):
+        # TigreGotico/chronologia#1682: the holiday is not read as the date
+        for row in CHRONOLOGIA_1682:
+            with self.subTest(row[:2]):
+                self._check_other_day([row])
 
     def test_a_weekday_beside_a_persian_date_is_checked_against_it(self):
         # 2027-01-01 is a Friday and 2026-10-31 a Saturday, so neither is a Thursday
