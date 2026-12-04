@@ -32,8 +32,9 @@ KNOWN_DEFECTS = {
                        "('tres menos veinticinco'); TigreGotico/chronologia#1741",
     ("de-DE", "date"): "the chronologia writer gives the weak ordinal with no "
                        "article ('vierte März'); TigreGotico/chronologia#1741",
-    ("da-DK", "date"): "da-DK year 2026 is written 'seks og tyve'; Danish writes "
-                       "a compound numeral as one word: 'to tusind og seksogtyve'",
+    ("da-DK", "date"): "the chronologia writer leaves out the article before "
+                       "the ordinal ('onsdag fjerde marts'); Danish says "
+                       "'onsdag den fjerde marts'",
 }
 
 
