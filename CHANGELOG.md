@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.13.1a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.13.1a1) (2026-12-04)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.13.0a3...1.13.1a1)
+
+**Merged pull requests:**
+
+- test\(es-ES\): the bare 'qué hora es' speaks the time [\#518](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/518) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.13.0a3](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.13.0a3) (2026-12-04)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.13.0a2...1.13.0a3)
@@ -344,17 +352,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.9a5...1.10.9a6)
 
-**Merged pull requests:**
-
-- translate\(de-DE\): update what\_weekday\_is\_it.intent [\#406](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/406) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
-
 ## [1.10.9a5](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.10.9a5) (2026-09-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.9a4...1.10.9a5)
-
-**Merged pull requests:**
-
-- translate\(de-DE\): update what\_year\_is\_it.intent [\#407](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/407) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
 
 ## [1.10.9a4](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.10.9a4) (2026-09-28)
 
