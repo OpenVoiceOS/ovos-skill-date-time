@@ -22,7 +22,8 @@ from unittest import TestCase, mock
 import pytz
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
-from ovos_date_parser import nice_date, nice_month, nice_time, nice_year
+from ovos_date_parser import nice_month
+from ovos_skill_date_time.speech import spoken_date, spoken_time, spoken_year
 from ovoscope import CaptureSession
 from ovoscope.routing import PIPELINE, TALLY, get_prototype_minicroft
 
@@ -75,32 +76,21 @@ def _rendered_lines(dialog_name: str, slot: str, value: str) -> set:
 # computed once so every expected value below derives from the SAME anchor.
 _LOCAL_DT = FROZEN_UTC.astimezone(pytz.timezone(PINNED_TZ))
 
-# Expected values, one per intent, each computed by ovos_date_parser against
-# the frozen/pinned datetime with the exact arguments the handler itself
-# passes (see __init__.py: handle_query_time -> nice_time(..., use_24hour=
-# False, use_ampm=True) when no location slot; handle_current_day ->
-# nice_date(dt, lang);
-# handle_current_month -> nice_month(now, lang); handle_current_year ->
-# nice_year(now, lang)). Using the same well-tested formatting library the
-# skill imports still verifies what the *skill* does on its own: that it
-# freezes/derives the right anchor datetime, resolves the right session
-# timezone, calls the right formatter, and speaks the right dialog file --
-# a handler that used the wrong anchor, the wrong timezone, or the wrong
-# dialog family fails these checks even though ovos_date_parser itself is
-# never in question.
+# Expected values, one per intent, from the skill's speech module with the
+# arguments the handler passes. The checks cover the anchor datetime, the
+# session timezone and the dialog file; the spoken text itself is pinned in
+# test_spoken_writers.py.
 _EFFECTS = {
     "what_time_is_it.intent": {
         "dialog": "time_current",
         "slot": "time",
-        # The 12-hour clock speaks the meridiem: dev's own
-        # test_12h_local_time_says_ampm asserts "a.m." is in the spoken time,
-        # and this row is the same clock at 12:30 in the afternoon.
-        "value": nice_time(_LOCAL_DT, lang=LANG, speech=True, use_24hour=False, use_ampm=True),
+        # The 12-hour clock speaks the day period ("in the afternoon").
+        "value": spoken_time(_LOCAL_DT, LANG, use_24hour=False),
     },
     "what_day_is_it.intent": {
         "dialog": "date",
         "slot": "date",
-        "value": nice_date(_LOCAL_DT, lang=LANG),
+        "value": spoken_date(_LOCAL_DT, LANG),
     },
     "what_month_is_it.intent": {
         "dialog": "month_current",
@@ -110,7 +100,7 @@ _EFFECTS = {
     "what_year_is_it.intent": {
         "dialog": "year_current",
         "slot": "year",
-        "value": nice_year(_LOCAL_DT, lang=LANG),
+        "value": spoken_year(_LOCAL_DT, LANG),
     },
 }
 

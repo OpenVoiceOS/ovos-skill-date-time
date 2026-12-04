@@ -41,32 +41,31 @@ class TestAmpmSetting(unittest.TestCase):
     def tearDownClass(cls):
         cls._tz_patch.stop()
 
-    def test_12h_local_time_says_ampm(self):
+    def test_12h_local_time_says_the_day_period(self):
         SessionManager.get().time_format = "half"
         self.assertFalse(self.skill.use_24hour)
-        self.assertIn("a.m.", self.skill.get_spoken_time(anchor_date=_ANCHOR_UTC))
+        self.assertIn("in the morning", self.skill.get_spoken_time(anchor_date=_ANCHOR_UTC))
         self.assertIn("AM", self.skill.get_display_time(anchor_date=_ANCHOR_UTC))
 
     def test_12h_local_time_says_pm_in_the_afternoon(self):
         SessionManager.get().time_format = "half"
         self.assertFalse(self.skill.use_24hour)
-        self.assertIn("p.m.", self.skill.get_spoken_time(anchor_date=_ANCHOR_UTC_PM))
+        self.assertIn("in the afternoon", self.skill.get_spoken_time(anchor_date=_ANCHOR_UTC_PM))
         self.assertIn("PM", self.skill.get_display_time(anchor_date=_ANCHOR_UTC_PM))
 
     def test_24h_local_time_says_no_ampm(self):
         SessionManager.get().time_format = "full"
         self.assertTrue(self.skill.use_24hour)
-        self.assertNotIn("a.m.", self.skill.get_spoken_time(anchor_date=_ANCHOR_UTC))
-        self.assertNotIn("p.m.", self.skill.get_spoken_time(anchor_date=_ANCHOR_UTC))
+        self.assertNotIn(" in the ", self.skill.get_spoken_time(anchor_date=_ANCHOR_UTC))
         self.assertNotIn("AM", self.skill.get_display_time(anchor_date=_ANCHOR_UTC))
         self.assertNotIn("PM", self.skill.get_display_time(anchor_date=_ANCHOR_UTC))
 
     def test_24h_location_time_says_no_ampm(self):
         SessionManager.get().time_format = "full"
-        self.assertNotIn("p.m.", self.skill.get_spoken_time("tokyo", anchor_date=_ANCHOR_UTC))
+        self.assertNotIn(" in the ", self.skill.get_spoken_time("tokyo", anchor_date=_ANCHOR_UTC))
         self.assertNotIn("PM", self.skill.get_display_time("tokyo", anchor_date=_ANCHOR_UTC))
 
-    def test_12h_location_time_says_ampm(self):
+    def test_12h_location_time_says_the_day_period(self):
         SessionManager.get().time_format = "half"
-        self.assertIn("p.m.", self.skill.get_spoken_time("tokyo", anchor_date=_ANCHOR_UTC))
+        self.assertIn("in the evening", self.skill.get_spoken_time("tokyo", anchor_date=_ANCHOR_UTC))
         self.assertIn("PM", self.skill.get_display_time("tokyo", anchor_date=_ANCHOR_UTC))

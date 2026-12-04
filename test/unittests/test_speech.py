@@ -42,12 +42,12 @@ class TestSpeech(unittest.TestCase):
         self.assertEqual(spoken_date(DT + datetime.timedelta(days=1), "pt-PT", now=DT),
                          "amanhã")
 
-    def test_other_locales_come_from_ovos_date_parser(self):
+    def test_en_us_comes_from_chronologia(self):
         self.assertEqual(spoken_date(DT, "en-US"),
-                         "wednesday, march fourth, twenty twenty six")
-        self.assertEqual(spoken_day_month(DT, "en-US"), "wednesday, march fourth")
-        self.assertEqual(spoken_year(DT, "en-US"), "twenty twenty six")
-        self.assertEqual(spoken_time(DT, "en-US", use_24hour=False), "two thirty five p.m.")
+                         "Wednesday March fourth twenty twenty-six")
+        self.assertEqual(spoken_year(DT, "en-US"), "twenty twenty-six")
+        self.assertEqual(spoken_time(DT, "en-US", use_24hour=False),
+                         "twenty-five to three in the afternoon")
 
 
 if __name__ == "__main__":

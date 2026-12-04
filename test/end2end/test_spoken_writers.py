@@ -28,18 +28,13 @@ FROZEN = pytz.timezone(TZ).localize(datetime.datetime(2026, 3, 4, 14, 35))
 
 # (lang, case) -> the defect, with the form a speaker says.
 KNOWN_DEFECTS = {
-    ("da-DK", "date"): "da-DK year 2026 is written 'seks og tyve'; Danish writes "
-                       "a compound numeral as one word: 'to tusind og seksogtyve'",
-    ("da-DK", "year"): "da-DK year 2026 is written 'seks og tyve'; Danish writes "
-                       "a compound numeral as one word: 'to tusind og seksogtyve'",
-    ("it-IT", "date"): "it-IT year 2026 is written 'duemila ventisei'; Italian writes a cardinal "
-                       "in letters as one word: 'duemilaventisei' (Accademia della Crusca, "
-                       "consulenza 1077: 'la grafia prevista è, tranne rare eccezioni, "
-                       "senza spazi: duecentodiecimila e non *duecento dieci mila')",
-    ("it-IT", "year"): "it-IT year 2026 is written 'duemila ventisei'; Italian writes a cardinal "
-                       "in letters as one word: 'duemilaventisei' (Accademia della Crusca, "
-                       "consulenza 1077: 'la grafia prevista è, tranne rare eccezioni, "
-                       "senza spazi: duecentodiecimila e non *duecento dieci mila')",
+    ("es-ES", "time"): "the chronologia writer leaves out the article "
+                       "('tres menos veinticinco'); TigreGotico/chronologia#1741",
+    ("de-DE", "date"): "the chronologia writer gives the weak ordinal with no "
+                       "article ('vierte März'); TigreGotico/chronologia#1741",
+    ("da-DK", "date"): "the chronologia writer leaves out the article before "
+                       "the ordinal ('onsdag fjerde marts'); Danish says "
+                       "'onsdag den fjerde marts'",
 }
 
 

@@ -66,7 +66,7 @@ class TestCurrentDay(unittest.TestCase):
             key, data = self._ask(utterance)
             self.assertEqual(key, "date", utterance)
             self.assertEqual(data["date"],
-                             "sunday, september twenty-seventh, twenty twenty six",
+                             "Sunday September twenty-seventh twenty twenty-six",
                              utterance)
 
     def test_a_day_word_in_the_request_is_not_an_offset(self):
@@ -89,6 +89,8 @@ class TestCurrentDay(unittest.TestCase):
         for error in (KeyError("xx"),
                       NotImplementedError("Unsupported language: xx")):
             with self.subTest(error=type(error).__name__), \
+                    mock.patch("ovos_skill_date_time.speech.writes",
+                               return_value=False), \
                     mock.patch("ovos_skill_date_time.speech.nice_date",
                                side_effect=error):
                 key, data = self._ask("what day is it")
@@ -96,8 +98,10 @@ class TestCurrentDay(unittest.TestCase):
                 self.assertEqual(data["day"], "27 September")
 
     def test_another_error_of_the_parser_is_not_hidden(self):
-        with mock.patch("ovos_skill_date_time.speech.nice_date",
-                        side_effect=ValueError("bad date")):
+        with mock.patch("ovos_skill_date_time.speech.writes",
+                        return_value=False), \
+                mock.patch("ovos_skill_date_time.speech.nice_date",
+                           side_effect=ValueError("bad date")):
             with self.assertRaises(ValueError):
                 self._ask("what day is it")
 

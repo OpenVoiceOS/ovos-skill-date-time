@@ -43,12 +43,12 @@ ROWS = {
     ],
     "fr-FR": [
         ("time", "quelle heure est-il", "time_current", "time", "trois heures moins vingt-cinq de l'après-midi"),
-        ("date", "quelle est la date d'aujourd'hui", "date", "date", "mercredi quatre mars deux-mille-vingt-six"),
+        ("date", "quelle est la date d'aujourd'hui", "date", "date", "mercredi quatre mars deux mille vingt-six"),
         ("weekday", "quel jour de la semaine sommes-nous", "weekday_current", "weekday", "mercredi"),
         ("tomorrow", "quel jour de la semaine serons-nous demain", "weekday_at_date_future", "weekday", "jeudi"),
         ("weekday_of", "quel jour de la semaine tombe le vingt mars", "weekday_at_date_future", "weekday", "vendredi"),
         ("month", "en quel mois sommes-nous", "month_current", "month", "mars"),
-        ("year", "en quelle année sommes-nous", "year_current", "year", "deux-mille-vingt-six"),
+        ("year", "en quelle année sommes-nous", "year_current", "year", "deux mille vingt-six"),
         ("days_until", "combien de jours jusqu'au vingt mars", "date_relative_future", "num_days", "seize jours"),
     ],
     "it-IT": [
@@ -62,8 +62,8 @@ ROWS = {
         ("days_until", "quanti giorni mancano al venti marzo", "date_relative_future", "num_days", "sedici giorni"),
     ],
     "de-DE": [
-        ("time", "wie spät ist es", "time_current", "time", "zwei uhr fünfunddreißig nachmittags"),
-        ("date", "welches Datum ist heute", "date", "date", "Mittwoch, vierter März, zweitausendsechsundzwanzig"),
+        ("time", "wie spät ist es", "time_current", "time", "fünf nach halb drei nachmittags"),
+        ("date", "welches Datum ist heute", "date", "date", "Mittwoch, vierter März zweitausendsechsundzwanzig"),
         ("weekday", "welcher Wochentag ist heute", "weekday_current", "weekday", "Mittwoch"),
         ("tomorrow", "welcher Wochentag ist morgen", "weekday_at_date_future", "weekday", "Donnerstag"),
         ("weekday_of", "welcher Wochentag ist der zwanzigste März", "weekday_at_date_future", "weekday", "Freitag"),
@@ -72,7 +72,7 @@ ROWS = {
         ("days_until", "wie viele Tage sind es noch bis zum zwanzigsten März", "date_relative_future", "num_days", "sechzehn Tage"),
     ],
     "nl-NL": [
-        ("time", "hoe laat is het", "time_current", "time", "vijfentwintig voor drie 's middags"),
+        ("time", "hoe laat is het", "time_current", "time", "vijf over halfdrie 's middags"),
         ("date", "wat is de datum vandaag", "date", "date", "woensdag, vier maart, tweeduizend zesentwintig"),
         ("weekday", "welke dag van de week is het vandaag", "weekday_current", "weekday", "woensdag"),
         ("tomorrow", "welke dag van de week is het morgen", "weekday_at_date_future", "weekday", "donderdag"),
@@ -82,7 +82,7 @@ ROWS = {
         ("days_until", "hoeveel dagen zijn er nog tot twintig maart", "date_relative_future", "num_days", "zestien dagen"),
     ],
     "da-DK": [
-        ("time", "hvad er klokken", "time_current", "time", "to femogtredive om eftermiddagen"),
+        ("time", "hvad er klokken", "time_current", "time", "fem over halv tre om eftermiddagen"),
         ("date", "hvad er datoen i dag", "date", "date", "onsdag, den fjerde marts, to tusind og seksogtyve"),
         ("weekday", "hvilken ugedag er det i dag", "weekday_current", "weekday", "onsdag"),
         ("tomorrow", "hvilken ugedag er det i morgen", "weekday_at_date_future", "weekday", "torsdag"),
@@ -92,13 +92,13 @@ ROWS = {
         ("days_until", "hvor mange dage er der tilbage indtil den tyvende marts", "date_relative_future", "num_days", "seksten dage"),
     ],
     "en-US": [
-        ("time", "what time is it", "time_current", "time", "two thirty five p.m."),
-        ("date", "what's the date today", "date", "date", "wednesday, march fourth, twenty twenty six"),
+        ("time", "what time is it", "time_current", "time", "twenty-five to three in the afternoon"),
+        ("date", "what's the date today", "date", "date", "Wednesday March fourth twenty twenty-six"),
         ("weekday", "what day of the week is it", "weekday_current", "weekday", "wednesday"),
         ("tomorrow", "what day of the week is tomorrow", "weekday_at_date_future", "weekday", "thursday"),
         ("weekday_of", "what day of the week is march twentieth", "weekday_at_date_future", "weekday", "friday"),
         ("month", "what month is it", "month_current", "month", "march"),
-        ("year", "what year is it", "year_current", "year", "twenty twenty six"),
+        ("year", "what year is it", "year_current", "year", "twenty twenty-six"),
         ("days_until", "how many days until march twentieth", "date_relative_future", "num_days", "sixteen days"),
     ],
 }
