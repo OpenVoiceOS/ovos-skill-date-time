@@ -128,10 +128,10 @@ class TestTimeUntil(unittest.TestCase):
         with mock.patch.object(self.skill, "show_date"):
             key, data = self._handle(Message("time_until", {"utterance": "when is christmas"}))
             self.assertEqual(key, "date_relative_future")
-            self.assertEqual(data["date"], "friday, december twenty-fifth, twenty twenty six")
+            self.assertEqual(data["date"], "Friday December twenty-fifth twenty twenty-six")
             key, data = self._handle(Message("time_until", {"utterance": "when was easter"}))
         self.assertEqual(key, "date_relative_past")
-        self.assertEqual(data["date"], "sunday, april fifth, twenty twenty six")
+        self.assertEqual(data["date"], "Sunday April fifth twenty twenty-six")
 
     def test_both_phrasings_share_the_handler(self):
         # one date: the date and its distance from today
@@ -140,7 +140,7 @@ class TestTimeUntil(unittest.TestCase):
         with mock.patch.object(self.skill, "show_date"):
             key, data = self._handle(message)
         self.assertEqual(key, "date_relative_future")
-        self.assertEqual(data["date"], "monday, march first, twenty twenty seven")
+        self.assertEqual(data["date"], "Monday March first twenty twenty-seven")
         # 2026-09-27 to 2027-03-01 by hand: 4 days to october 1, then 31 + 30 + 31 + 31 + 28
         self.assertEqual(data["num_days"].strip(), "one hundred and fifty five days")
         # two dates: the days between them
