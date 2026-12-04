@@ -34,7 +34,7 @@ from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
 from ovos_bus_client.util.scheduled_events.legacy import pending_migration_path
 from ovos_bus_client.util.scheduled_events.store import default_store_path
-from ovos_skill_date_time.speech import spoken_date, spoken_year
+from ovos_skill_date_time.speech import spoken_date, spoken_time, spoken_year
 from ovos_utils.time import now_local
 from ovoscope import CaptureSession
 from ovoscope.routing import PIPELINE, TALLY, get_prototype_minicroft
@@ -74,6 +74,29 @@ def test_current_year_speaks_actual_year_en_us():
         expected_year = spoken_year(now_local(), "en-US")
         assert meta["data"]["year"] == expected_year, (
             f"expected year {expected_year!r}, got {meta['data']!r}"
+        )
+    finally:
+        mc.stop()
+
+
+def test_bare_time_question_speaks_the_time_es_es():
+    # "qué hora es" alone once routed to what_time_will_it_be, which asks
+    # for an offset instead of telling the time
+    mc = get_prototype_minicroft([SKILL_ID], lang="es-ES", max_wait=150)
+    try:
+        before = now_local()
+        speak = _speak_dialog(mc, "qué hora es", "es-ES", "e2e-time-es",
+                              "what_time_is_it")
+        after = now_local()
+        meta = speak.data["meta"]
+        assert meta["dialog"] == "time_current", (
+            f"expected time_current, got {meta['dialog']!r}"
+        )
+        # the clock can pass a minute boundary during the round trip
+        expected = {spoken_time(dt, "es-ES", use_24hour=h24)
+                    for dt in (before, after) for h24 in (True, False)}
+        assert meta["data"]["time"] in expected, (
+            f"expected one of {sorted(expected)!r}, got {meta['data']!r}"
         )
     finally:
         mc.stop()
