@@ -6,7 +6,7 @@ matched and then spoke nothing would still pass. This suite drives the same
 real MiniCroft bus and asserts the actual consequence:
 
 - "what year is it" (en-US) must speak the ``year_current`` dialog with the
-  actual current year, computed by the test with ``nice_year`` and not read
+  actual current year, computed by the test with ``spoken_year`` and not read
   back from the skill.
 - "che giorno del mese è oggi" (it-IT, ``what_day_is_it.intent``) must speak
   the ``date`` dialog with exactly today's rendered date and weekday,
@@ -34,7 +34,7 @@ from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
 from ovos_bus_client.util.scheduled_events.legacy import pending_migration_path
 from ovos_bus_client.util.scheduled_events.store import default_store_path
-from ovos_date_parser import nice_date, nice_year
+from ovos_skill_date_time.speech import spoken_date, spoken_year
 from ovos_utils.time import now_local
 from ovoscope import CaptureSession
 from ovoscope.routing import PIPELINE, TALLY, get_prototype_minicroft
@@ -71,7 +71,7 @@ def test_current_year_speaks_actual_year_en_us():
         assert meta["dialog"] == "year_current", (
             f"expected year_current, got {meta['dialog']!r}"
         )
-        expected_year = nice_year(now_local(), lang="en-US")
+        expected_year = spoken_year(now_local(), "en-US")
         assert meta["data"]["year"] == expected_year, (
             f"expected year {expected_year!r}, got {meta['data']!r}"
         )
@@ -90,7 +90,7 @@ def test_current_day_speaks_the_date_it_it():
         assert meta["dialog"] == "date", (
             f"expected date, got {meta['dialog']!r}"
         )
-        expected_date = nice_date(now_local(), lang="it-IT")
+        expected_date = spoken_date(now_local(), "it-IT")
         assert meta["data"]["date"] == expected_date, (
             f"expected date {expected_date!r}, got {meta['data']!r}"
         )

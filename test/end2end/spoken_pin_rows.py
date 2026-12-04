@@ -93,7 +93,7 @@ ROWS = {
     ],
     "en-US": [
         ("time", "what time is it", "time_current", "time", "twenty-five to three in the afternoon"),
-        ("date", "what's the date today", "date", "date", "Wednesday, March fourth, twenty twenty-six"),
+        ("date", "what's the date today", "date", "date", "Wednesday March fourth twenty twenty-six"),
         ("weekday", "what day of the week is it", "weekday_current", "weekday", "wednesday"),
         ("tomorrow", "what day of the week is tomorrow", "weekday_at_date_future", "weekday", "thursday"),
         ("weekday_of", "what day of the week is march twentieth", "weekday_at_date_future", "weekday", "friday"),

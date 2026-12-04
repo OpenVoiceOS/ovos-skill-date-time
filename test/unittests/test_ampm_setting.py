@@ -57,7 +57,6 @@ class TestAmpmSetting(unittest.TestCase):
         SessionManager.get().time_format = "full"
         self.assertTrue(self.skill.use_24hour)
         self.assertNotIn(" in the ", self.skill.get_spoken_time(anchor_date=_ANCHOR_UTC))
-        self.assertNotIn(" in the ", self.skill.get_spoken_time(anchor_date=_ANCHOR_UTC))
         self.assertNotIn("AM", self.skill.get_display_time(anchor_date=_ANCHOR_UTC))
         self.assertNotIn("PM", self.skill.get_display_time(anchor_date=_ANCHOR_UTC))
 
