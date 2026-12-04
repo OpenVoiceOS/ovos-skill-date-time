@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.13.0a3](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.13.0a3) (2026-12-04)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.13.0a2...1.13.0a3)
+
+**Merged pull requests:**
+
+- test: pin spoken text from the chronologia writers [\#516](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/516) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.13.0a2](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.13.0a2) (2026-12-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.13.0a1...1.13.0a2)
@@ -328,17 +336,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.9a7...1.10.9a8)
 
-**Merged pull requests:**
-
-- translate\(de-DE\): update what\_time\_is\_it.intent [\#404](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/404) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
-
 ## [1.10.9a7](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.10.9a7) (2026-09-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.9a6...1.10.9a7)
-
-**Merged pull requests:**
-
-- translate\(de-DE\): update what\_time\_will\_it\_be.intent [\#405](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/405) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
 
 ## [1.10.9a6](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.10.9a6) (2026-09-28)
 
