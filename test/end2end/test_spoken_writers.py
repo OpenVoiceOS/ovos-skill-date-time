@@ -27,11 +27,7 @@ TZ = "Europe/Lisbon"
 FROZEN = pytz.timezone(TZ).localize(datetime.datetime(2026, 3, 4, 14, 35))
 
 # (lang, case) -> the defect, with the form a speaker says.
-KNOWN_DEFECTS = {
-    ("da-DK", "date"): "the chronologia writer leaves out the article before "
-                       "the ordinal ('onsdag fjerde marts'); Danish says "
-                       "'onsdag den fjerde marts'; TigreGotico/chronologia#1760",
-}
+KNOWN_DEFECTS = {}
 
 
 def _words(text):
