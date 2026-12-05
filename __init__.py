@@ -806,11 +806,12 @@ class TimeSkill(OVOSSkill):
                                   {"location": location_string})
                 return  # failed in timezone lookup
 
-        speak_date = spoken_date(dt, self.lang)
         # speak it
         if response_type == "simple":
+            speak_date = spoken_date(dt, self.lang, standalone=True)
             self.speak_dialog("date", {"date": speak_date})
         elif response_type == "relative":
+            speak_date = spoken_date(dt, self.lang)
             # remove time data to get clean dates
             day_date = dt.replace(hour=0, minute=0,
                                   second=0, microsecond=0)
@@ -865,7 +866,7 @@ class TimeSkill(OVOSSkill):
             self.speak_dialog("time_tz_not_found", {"location": location})
             return
         try:
-            spoken = spoken_date(now, self.lang)
+            spoken = spoken_date(now, self.lang, standalone=True)
         except (KeyError, NotImplementedError):  # ovos-date-parser has no date format for the language
             self.speak_dialog("day_current", {"day": nice_day(now, lang=self.lang)})
         else:
