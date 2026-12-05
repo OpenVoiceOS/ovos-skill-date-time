@@ -1,10 +1,13 @@
-hvad var datoen før sidste weekend
-hvilke dage intraf før sidste weekend
-hvilke dage intraf før sidste weekenden
-hvilke dage var før sidste weekend
-hvilke dage var før sidste weekenden
-hvilken dato var før sidste wekend
-hvilken datoer var før sidste wekend
-hvilken dato var det sidste weekend
+hvilken dato var [det] sidste weekend
+hvilke datoer var [det] sidste weekend
+hvilken dato var (sidste|forrige) (lørdag|søndag)
+hvad var datoen (sidste|forrige) (lørdag|søndag)
+hvad var datoen sidste weekend
+hvornår var sidste weekend
+hvornår var (sidste|forrige) (lørdag|søndag)
 hvilke datoer havde weekenden der lige er gået
+hvilken dato var det i weekenden der gik
 fortæl mig datoerne for den forrige weekend
+fortæl mig datoen for sidste weekend
+kan du fortælle mig hvornår sidste weekend var
+hvilken dato var (lørdag|søndag) i sidste uge
