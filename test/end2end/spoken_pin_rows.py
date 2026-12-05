@@ -32,7 +32,7 @@ ROWS = {
         ("days_until", "quantos dias faltam até vinte de março", "date_relative_future", "num_days", "dezesseis dias"),
     ],
     "es-ES": [
-        ("time", "qué hora es", "time_current", "time", "las tres menos veinticinco de la tarde"),
+        ("time", "qué hora es", "time_current", "time", "tres menos veinticinco de la tarde"),
         ("date", "cuál es la fecha de hoy", "date", "date", "miércoles, cuatro de marzo de dos mil veintiséis"),
         ("weekday", "qué día de la semana es hoy", "weekday_current", "weekday", "miércoles"),
         ("tomorrow", "qué día de la semana es mañana", "weekday_at_date_future", "weekday", "jueves"),

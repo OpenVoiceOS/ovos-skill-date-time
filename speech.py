@@ -9,13 +9,15 @@ from ovos_date_parser import nice_date, nice_time, nice_year
 
 
 def spoken_date(dt: datetime.datetime, lang: str,
-                now: Optional[datetime.datetime] = None) -> str:
+                now: Optional[datetime.datetime] = None,
+                standalone: bool = False) -> str:
     """The date with its weekday. With ``now``, ovos-date-parser speaks
-    "today", "tomorrow" and drops the year it shares with ``now``."""
+    "today", "tomorrow" and drops the year it shares with ``now``.
+    ``standalone`` gives the whole date when the sentence has no word before it."""
     if now is None and writes(lang):
         try:
             return _date(lang, day=dt.day, month=dt.month, year=dt.year,
-                         weekday=dt.weekday())
+                         weekday=dt.weekday(), standalone=standalone)
         except UnsupportedForm:
             pass
     return nice_date(dt, lang=lang, now=now)

@@ -34,7 +34,8 @@ from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
 from ovos_bus_client.util.scheduled_events.legacy import pending_migration_path
 from ovos_bus_client.util.scheduled_events.store import default_store_path
-from ovos_skill_date_time.speech import spoken_date, spoken_time, spoken_year
+from chronologia.spoken import spoken_date
+from ovos_skill_date_time.speech import spoken_time, spoken_year
 from ovos_utils.time import now_local
 from ovoscope import CaptureSession
 from ovoscope.routing import PIPELINE, TALLY, get_prototype_minicroft
@@ -113,7 +114,10 @@ def test_current_day_speaks_the_date_it_it():
         assert meta["dialog"] == "date", (
             f"expected date, got {meta['dialog']!r}"
         )
-        expected_date = spoken_date(now_local(), "it-IT")
+        now = now_local()
+        expected_date = spoken_date("it", day=now.day, month=now.month,
+                                    year=now.year, weekday=now.weekday(),
+                                    standalone=True)
         assert meta["data"]["date"] == expected_date, (
             f"expected date {expected_date!r}, got {meta['data']!r}"
         )
