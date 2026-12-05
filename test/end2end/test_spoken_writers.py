@@ -28,8 +28,6 @@ FROZEN = pytz.timezone(TZ).localize(datetime.datetime(2026, 3, 4, 14, 35))
 
 # (lang, case) -> the defect, with the form a speaker says.
 KNOWN_DEFECTS = {
-    ("es-ES", "time"): "the chronologia writer leaves out the article "
-                       "('tres menos veinticinco'); TigreGotico/chronologia#1741",
     ("da-DK", "date"): "the chronologia writer leaves out the article before "
                        "the ordinal ('onsdag fjerde marts'); Danish says "
                        "'onsdag den fjerde marts'; TigreGotico/chronologia#1760",
