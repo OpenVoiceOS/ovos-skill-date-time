@@ -14,3 +14,26 @@ tid lige nu tak
 # Added from this locale's own skill.json store example, so the skill hears what the store page promises. Unvouched: no Danish speaker has read it.
 tid lige nu tak i {location}
 Vis mig tiden
+hvad er klokken
+hvad er klokken i {location}
+hvad er klokken nu
+hvad er klokken nu i {location}
+hvad er klokken lige nu
+hvad er klokken lige nu i {location}
+hvor mange er klokken
+hvor mange er klokken i {location}
+hvad tid er det
+hvad tid er det i {location}
+hvad er tiden
+hvad er tiden i {location}
+hvad er den lokale tid i {location}
+fortæl mig hvad klokken er
+fortæl mig hvad klokken er i {location}
+kan du fortælle mig hvad klokken er
+kan du fortælle mig hvad klokken er i {location}
+ved du hvad klokken er
+ved du hvad klokken er i {location}
+sig hvad klokken er
+jeg skal vide hvad klokken er
+jeg skal vide hvad klokken er i {location}
+hvad viser uret
