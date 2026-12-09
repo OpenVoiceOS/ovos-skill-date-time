@@ -1,0 +1,46 @@
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hva er datoen i dag med år", "lang": "nb-NO", "intent_label": "what_day_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilke datoer er det i helgen", "lang": "nb-NO", "intent_label": "date_future_weekend", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilken dato er det i helgen", "lang": "nb-NO", "intent_label": "date_future_weekend", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilken dato er neste lørdag", "lang": "nb-NO", "intent_label": "date_future_weekend", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hva var datoen forrige helg", "lang": "nb-NO", "intent_label": "date_last_weekend", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "når var forrige helg", "lang": "nb-NO", "intent_label": "date_last_weekend", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilken dato var forrige søndag", "lang": "nb-NO", "intent_label": "date_last_weekend", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "blir neste år et skuddår", "lang": "nb-NO", "intent_label": "is_leap_year", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "er det skuddår i år", "lang": "nb-NO", "intent_label": "is_leap_year", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "har dette året 366 dager", "lang": "nb-NO", "intent_label": "is_leap_year", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilket år er neste skuddår", "lang": "nb-NO", "intent_label": "next_leap_year", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "når kommer 29. februar igjen", "lang": "nb-NO", "intent_label": "next_leap_year", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "når er neste skuddår", "lang": "nb-NO", "intent_label": "next_leap_year", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilken dato er det i dag", "lang": "nb-NO", "intent_label": "what_day_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "fortell meg dagens dato", "lang": "nb-NO", "intent_label": "what_day_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "er det april nå", "lang": "nb-NO", "intent_label": "what_month_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilken måned er vi i", "lang": "nb-NO", "intent_label": "what_month_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilken måned er det", "lang": "nb-NO", "intent_label": "what_month_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hva er klokka akkurat nå", "lang": "nb-NO", "intent_label": "what_time_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hva er klokka om ett minutt", "lang": "nb-NO", "intent_label": "what_time_will_it_be", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "er det fredag i dag", "lang": "nb-NO", "intent_label": "weekday_for_date", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "fortell meg ukedagen", "lang": "nb-NO", "intent_label": "weekday_for_date", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilken ukedag er det i dag", "lang": "nb-NO", "intent_label": "weekday_for_date", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilket år er det nå", "lang": "nb-NO", "intent_label": "what_year_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilket år er vi i", "lang": "nb-NO", "intent_label": "what_year_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilket år har vi", "lang": "nb-NO", "intent_label": "what_year_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvor mange dager er det mellom 1. mars og 5. juni", "lang": "nb-NO", "intent_label": "time_until", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvor mange dager er det fra julaften til nyttårsaften", "lang": "nb-NO", "intent_label": "time_until", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvor lang tid er det mellom 24. desember og 6. januar", "lang": "nb-NO", "intent_label": "time_until", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "tell dagene fra mandag til fredag", "lang": "nb-NO", "intent_label": "time_until", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvor lang tid er det til 1. januar", "lang": "nb-NO", "intent_label": "time_until", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvor mange uker er det igjen til 17. mai", "lang": "nb-NO", "intent_label": "time_until", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvor mange dager er det igjen til nyttårsdag", "lang": "nb-NO", "intent_label": "time_until", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilken ukedag blir 1. januar", "lang": "nb-NO", "intent_label": "weekday_for_date", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilken dag i uka falt 4. juli på", "lang": "nb-NO", "intent_label": "weekday_for_date", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "vet du hvilken ukedag 17. mai er", "lang": "nb-NO", "intent_label": "weekday_for_date", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "faller 1. januar på en torsdag", "lang": "nb-NO", "intent_label": "weekday_for_date", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "er 4. juli en torsdag", "lang": "nb-NO", "intent_label": "weekday_for_date", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "blir nyttårsdag en torsdag", "lang": "nb-NO", "intent_label": "weekday_for_date", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hva er datoen i dag", "lang": "nb-NO", "intent_label": "what_day_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hva er datoen i London", "lang": "nb-NO", "intent_label": "what_day_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hvilken dag i måneden er det i dag", "lang": "nb-NO", "intent_label": "what_day_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "kan du fortelle meg hva klokka er", "lang": "nb-NO", "intent_label": "what_time_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hva er klokka i Tokyo", "lang": "nb-NO", "intent_label": "what_time_is_it", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hva er klokka om to timer", "lang": "nb-NO", "intent_label": "what_time_will_it_be", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-date-time.openvoiceos", "utterance": "hva er klokka om tretti minutter", "lang": "nb-NO", "intent_label": "what_time_will_it_be", "needs_manual": true, "machine_generated": true}
