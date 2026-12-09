@@ -14,3 +14,61 @@ infaller {date:date} på en {weekday} [tack]
 är {date:date} en {weekday}
 var {date:date} en {weekday}
 kommer {date:date} att vara en {weekday}
+Vad är veckodagen för {date:date}
+Jag vill veta vilken dag {date:date} är
+berätta vilken dag {date:date} är
+kan du berätta vilken dag {date:date} är
+vet du vilken dag {date:date} är
+Jag vill veta vilken dag {date:date} var
+berätta vilken dag {date:date} var
+kan du berätta vilken dag {date:date} var
+vet du vilken dag {date:date} var
+vilken dag är {date:date}
+vilken dag var {date:date}
+vilken dag blir {date:date}
+vilken dag {date:date} är
+vilken dag {date:date} var
+på vilken dag infaller {date:date}
+vilken dag kommer {date:date} att vara
+Jag vill veta vilken veckodag {date:date} är
+berätta vilken veckodag {date:date} är
+kan du berätta vilken veckodag {date:date} är
+vet du vilken veckodag {date:date} är
+Jag vill veta vilken veckodag {date:date} var
+berätta vilken veckodag {date:date} var
+kan du berätta vilken veckodag {date:date} var
+vet du vilken veckodag {date:date} var
+vilken veckodag är {date:date}
+vilken veckodag var {date:date}
+vilken veckodag blir {date:date}
+vilken veckodag infaller {date:date} på
+vilken veckodag {date:date} är
+vilken veckodag {date:date} var
+på vilken veckodag infaller {date:date}
+berätta veckodagen för {date:date}
+kan du berätta veckodagen för {date:date}
+vet du veckodagen för {date:date}
+vilken dag i veckan infaller {date:date} på
+vilken dag i veckan är {date:date}
+är det måndag i dag
+är det måndag
+är det tisdag i dag
+är det tisdag
+är det onsdag i dag
+är det onsdag
+är det torsdag i dag
+är det torsdag
+är det fredag i dag
+är det fredag
+är det lördag i dag
+är det lördag
+är det söndag i dag
+är det söndag
+vad är det för veckodag
+vad är det för veckodag i dag
+vilken veckodag är det
+vilken dag i veckan är det
+kan du berätta veckodagen
+vet du vilken veckodag det är
+infaller {date:date} på en {weekday}
+blir {date:date} en {weekday}

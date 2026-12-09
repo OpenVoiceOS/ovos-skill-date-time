@@ -8,3 +8,37 @@ Hur många dagar är det till den {date:date}
 räkna dagarna mellan {start} och {end}
 hur stort är avståndet i dagar mellan {start} och {end}
 räkna ut antalet dagar från {start} till {end}
+hur lång tid är det kvar före {date:date}
+hur lång tid är det kvar till {date:date}
+hur många dagar är det kvar före {date:date}
+hur många dagar är det kvar till {date:date}
+hur många timmar är det kvar före {date:date}
+hur många timmar är det kvar till {date:date}
+hur många veckor är det kvar före {date:date}
+hur många veckor är det kvar till {date:date}
+hur mycket tid har vi före {date:date}
+hur mycket tid har vi till {date:date}
+hur länge är det kvar före {date:date}
+hur länge är det kvar till {date:date}
+hur länge är det till {date:date}
+hur långt bort är {date:date} från i dag
+hur länge sedan var {date:date}
+hur många dagar sedan var {date:date}
+när är {date:date}
+när var {date:date}
+när är nästa {date:date}
+när var förra {date:date}
+när exakt är {date:date}
+Hur många dagar till {date:date}
+hur många dagar måste vi vänta till {date:date}
+berätta hur många dagar det är kvar till {date:date}
+hur många dagar är det (mellan|emellan) {start} och {end}
+hur många dagar (mellan|emellan) {start} och {end}
+hur många dagar är det från {start} till {end}
+hur många dagar från {start} till {end}
+hur många dagar går det från {start} till {end}
+hur lång tid är det (mellan|emellan) {start} och {end}
+hur lång tid är det från {start} till {end}
+räkna dagarna (mellan|emellan) {start} och {end}
+räkna dagarna från {start} till {end}
+antal dagar (mellan|emellan) {start} och {end}
