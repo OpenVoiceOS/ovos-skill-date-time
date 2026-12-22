@@ -4,17 +4,13 @@ import re
 import unittest
 from pathlib import Path
 
-import pytest
-
 from ovos_skill_date_time import TimeSkill
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFECT = pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-date-time#507")
 
 
 class TestDeclaredNeeds(unittest.TestCase):
 
-    @DEFECT
     def test_the_code_reads_every_declared_setting(self):
         declared = {field["name"]
                     for path in ROOT.glob("settingsmeta.json")
@@ -23,7 +19,6 @@ class TestDeclaredNeeds(unittest.TestCase):
         read = set(re.findall(r'settings\.get\("(\w+)"', (ROOT / "__init__.py").read_text()))
         self.assertEqual(declared - read, set())
 
-    @DEFECT
     def test_a_place_lookup_needs_the_internet(self):
         needs = TimeSkill.runtime_requirements
         self.assertTrue(needs.requires_internet and needs.requires_network)
