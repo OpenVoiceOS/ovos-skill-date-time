@@ -12,7 +12,6 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from unittest import mock
 
-import pytest
 import pytz
 from ovos_bus_client.message import Message
 from ovos_date_parser import extract_datetime, nice_date, nice_weekday
@@ -266,7 +265,6 @@ class TestWeekdayForDate(unittest.TestCase):
                 key, _ = self._slotless(utterance, lang)
                 self.assertEqual(key, expected, (lang, utterance))
 
-    @pytest.mark.xfail(strict=True, reason="ovos-skill-date-time#497")
     def test_a_past_tense_question_gets_the_last_occurrence(self):
         # 15 May 2026 is a Friday, 15 May 2027 a Saturday
         for lang, utterance in (("ru-RU", "какой день недели был 15 мая"),

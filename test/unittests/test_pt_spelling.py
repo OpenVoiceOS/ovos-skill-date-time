@@ -14,12 +14,10 @@ def _lines(lang, pattern):
             if re.search(pattern, line, re.IGNORECASE)]
 
 
-@pytest.mark.xfail(strict=True, reason="ovos-skill-date-time#503")
 @pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
 def test_dias_takes_a_masculine_quantifier(lang):
     assert _lines(lang, r"\bquantas dias\b") == []
 
 
-@pytest.mark.xfail(strict=True, reason="ovos-skill-date-time#503")
 def test_pt_pt_writes_atual_without_the_silent_c():
     assert _lines("pt-PT", r"\bactua(l|is|lmente)\b") == []
