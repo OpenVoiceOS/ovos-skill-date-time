@@ -12,6 +12,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from unittest import mock
 
+import pytest
 import pytz
 from ovos_bus_client.message import Message
 from ovos_date_parser import extract_datetime, nice_date, nice_weekday
@@ -264,6 +265,15 @@ class TestWeekdayForDate(unittest.TestCase):
                     ("foi anteontem sexta - feira", "weekday_matches_date_past_no")):
                 key, _ = self._slotless(utterance, lang)
                 self.assertEqual(key, expected, (lang, utterance))
+
+    @pytest.mark.xfail(strict=True, reason="ovos-skill-date-time#497")
+    def test_a_past_tense_question_gets_the_last_occurrence(self):
+        # 15 May 2026 is a Friday, 15 May 2027 a Saturday
+        for lang, utterance in (("ru-RU", "какой день недели был 15 мая"),
+                                ("fa-IR", "15 مه چه روزی بود")):
+            key, data = self._slotless(utterance, lang)
+            self.assertEqual(key, "weekday_at_date_past", utterance)
+            self.assertEqual(data["weekday"], nice_weekday(datetime(2026, 5, 15), lang=lang))
 
     def test_a_slotless_request_names_its_date(self):
         key, data = self._slotless("welcher wochentag ist morgen", "de-DE")
