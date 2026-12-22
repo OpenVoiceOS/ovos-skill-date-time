@@ -376,7 +376,19 @@ class TimeSkill(OVOSSkill):
         start = span.start_datetime if span else None
         if start is None:
             return None
-        return start.astimezone(now.tzinfo) if start.tzinfo else now.tzinfo.localize(start)
+        if start.tzinfo:
+            return start.astimezone(now.tzinfo)
+
+        # A relative offset spans one unit in chronologia: "in 24 hours"
+        # spans an hour, while "in one day" spans a calendar day. Only
+        # sub-day offsets count elapsed time through a clock change.
+        if span.end - span.start < datetime.timedelta(days=1):
+            candidates = extract_candidates(text, self.lang, now)
+            if (candidates and candidates[0].construction == "relative_offset"
+                    and candidates[0].span == span):
+                delta = start - now.replace(tzinfo=None)
+                return (now.astimezone(datetime.timezone.utc) + delta).astimezone(now.tzinfo)
+        return now.tzinfo.localize(start)
 
     def _is_past(self, utterance: str) -> bool:
         """Return True when the utterance asks about the past.
