@@ -3,23 +3,23 @@
 covers: which writer speaks each slot (time, date, weekday, month, year, days until), the chronologia reader, the writer for each locale
 source: speech.py, __init__.py (get_spoken_time, handle_query_date, handle_weekday, handle_current_day), test/end2end/spoken_pin_rows.py
 generated: no
-verify: (for f in nice_weekday nice_month nice_duration nice_day; do grep -q "^| \`$f\`" docs/speech.md || { echo "page lacks $f"; exit 1; }; grep -q "$f(" __init__.py || { echo "code lacks $f"; exit 1; }; done; for f in spoken_time spoken_date spoken_day_month spoken_year; do grep -q "^| \`$f\`" docs/speech.md || { echo "page lacks $f"; exit 1; }; grep -q "def $f(" speech.py || { echo "speech.py lacks $f"; exit 1; }; done; grep -q "is None and writes(lang)" speech.py || { echo "relative date path differs"; exit 1; }; grep -q "from chronologia import extract_candidates, extract_duration, extract_timespan" __init__.py || { echo "chronologia import changed"; exit 1; }; grep -q "datetime.datetime(2026, 3, 4, 14, 35)" test/end2end/test_spoken_writers.py || { echo "anchor changed"; exit 1; }; echo OK)
+verify: python docs/check_examples.py
 see: settings.md, testing.md
 -->
 
-The skill reads the date in a request with chronologia. It writes the time, the date and the year with the functions in `speech.py`, and each other spoken value with an `ovos_date_parser.nice_*` function. With the clock frozen at Wednesday 4 March 2026, 14:35, Europe/Lisbon, and a 12-hour session, the en-US skill fills the slots like this:
+The skill reads the date in a request with chronologia. It writes the time, the date and the year with the functions in `speech.py`, and each other spoken value with an `ovos_date_parser.nice_*` function. With the clock frozen at Wednesday 4 March 2026, 14:35, Europe/Lisbon, and a 12-hour session, the en-US skill fills the slots like this with chronologia 0.66.0a1:
 
 ```text
-"what time is it"                          -> time     = two thirty five p.m.
-"what's the date today"                    -> date     = wednesday, march fourth, twenty twenty six
-"what day of the week is it"               -> weekday  = wednesday
-"what day of the week is march twentieth"  -> weekday  = friday
-"what month is it"                         -> month    = march
-"what year is it"                          -> year     = twenty twenty six
+"what time is it"                          -> time     = twenty-five to three in the afternoon
+"what's the date today"                    -> date     = Wednesday March fourth twenty twenty-six
+"what day of the week is it"               -> weekday  = Wednesday
+"what day of the week is march twentieth"  -> weekday  = Friday
+"what month is it"                         -> month    = March
+"what year is it"                          -> year     = twenty twenty-six
 "how many days until march twentieth"      -> num_days = sixteen days
 ```
 
-`test/end2end/test_spoken_writers.py` checks these rows and the same rows in pt-PT, pt-BR, es-ES, fr-FR, it-IT, de-DE, nl-NL and da-DK.
+`test/end2end/test_spoken_writers.py` checks the spoken values in en-US, pt-PT, pt-BR, es-ES, fr-FR, it-IT, de-DE, nl-NL and da-DK.
 
 ## The writer for each slot
 
@@ -44,8 +44,8 @@ The skill reads the date in a request with chronologia. It writes the time, the 
 
 | `time_format` | Spoken | Shown |
 | :--- | :--- | :--- |
-| `full` | fourteen thirty five | 14:35 |
-| any other value | two thirty five p.m. | 2:35 PM |
+| `full` | fourteen thirty-five | 14:35 |
+| `half`, or any other value | twenty-five to three in the afternoon | 2:35 PM |
 
 In the 12-hour form, the skill replaces "AM" with "A.M." in the spoken text.
 
@@ -55,13 +55,15 @@ The skill imports `extract_candidates`, `extract_duration` and `extract_timespan
 
 ## The writer for each locale
 
-`spoken_time`, `spoken_date`, `spoken_day_month` and `spoken_year` call the chronologia writer when `chronologia.spoken.writes(lang)` is true. chronologia writes pt-PT and pt-BR. For each other locale, and when chronologia raises `UnsupportedForm`, they call `nice_time`, `nice_date` or `nice_year`.
+`spoken_time`, `spoken_date`, `spoken_day_month` and `spoken_year` call the chronologia writer when `chronologia.spoken.writes(lang)` is true. For each other locale, and when chronologia raises `UnsupportedForm`, they call `nice_time`, `nice_date` or `nice_year`. This command prints the locales that the installed chronologia writes:
 
-A date with a reference day always goes to `nice_date`. chronologia has no relative words, so only `nice_date` says "today" or "tomorrow" and drops the year that the date shares with the reference day. Each day count (`{num_days}`) uses `nice_duration`, because chronologia writes no lengths of time.
+```bash
+python -c 'import os; from chronologia.spoken import writes; print([l for l in sorted(os.listdir("locale")) if writes(l)])'
+```
 
-The 12- or 24-hour clock comes from the session `time_format`. In pt-PT, the 12-hour clock gives the conversational reading ("três menos vinte e cinco da tarde"), and the 24-hour clock gives the digits reading ("catorze e trinta e cinco").
+A date with a reference day always goes to `nice_date`, which says "today" or "tomorrow" and drops the year that the date shares with the reference day. Each day count (`{num_days}`) uses `nice_duration`.
 
-A locale moves to the chronologia writer only when chronologia writes that locale and the rows of that locale in `test_spoken_writers.py` pass with it. A locale that ovos-date-parser writes incorrectly keeps a strict xfail row until the fix (see [testing.md](testing.md)).
+The 12- or 24-hour clock comes from the session `time_format`.
 
 ---
 [← Prev](usage.md) · [Home](index.md) · [Next →](settings.md)

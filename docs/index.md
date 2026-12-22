@@ -3,7 +3,7 @@
 covers: the reading order of the docs and one line for each page
 source: docs/
 generated: no
-verify: diff <(ls docs/*.md | grep -v index.md | xargs -n1 basename | sort) <(grep -o '([a-z0-9-]*\.md)' docs/index.md | tr -d '()' | sort -u)
+verify: python docs/check_examples.py && diff <(ls docs/*.md | grep -v index.md | xargs -n1 basename | sort) <(grep -o '([a-z0-9-]*\.md)' docs/index.md | tr -d '()' | sort -u)
 see: ../README.md
 -->
 
@@ -15,13 +15,11 @@ The skill speaks the time, the date, the weekday and the number of days until a 
 uv pip install --prerelease=allow ovos-skill-date-time
 ```
 
-Say "what time is it". The skill answers with a line from `time_current.dialog`, for example:
+Say "what time is it". The skill speaks a line from `time_current.dialog` and fills `{time}`. With the clock at 14:35 in a 12-hour session:
 
 ```text
-It's <time>
+"what time is it"  -> time = twenty-five to three in the afternoon
 ```
-
-The clock fills `<time>`. With the clock frozen at 14:35, a 12-hour session gives "two thirty five p.m." and a 24-hour session gives "fourteen thirty five".
 
 ## Pages
 
@@ -31,7 +29,7 @@ The clock fills `<time>`. With the clock frozen at 14:35, a 12-hour session give
 | [How the skill speaks the time and the date](speech.md) | the writer for each slot, the chronologia reader, the writer for each locale |
 | [Session values and settings](settings.md) | the 12- or 24-hour clock, the date format of the display, the hourly chime |
 | [The timezone source](timezone.md) | the timezone for a request with and without a place |
-| [Run the tests](testing.md) | the unit tests, the end-to-end tests with the frozen clock, the strict xfail rows |
+| [Run the tests](testing.md) | the unit tests, the end-to-end tests with the frozen clock, the docs checks |
 
 ## Libraries
 

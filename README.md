@@ -3,7 +3,7 @@
 covers: what the skill does, install, a quickstart and the docs link table
 source: pyproject.toml
 generated: no
-verify: diff <(ls docs/*.md | xargs -n1 basename | sort) <(grep -o '(docs/[a-z0-9-]*\.md)' README.md | sed 's%(docs/%%; s%)%%' | sort -u)
+verify: python docs/check_examples.py && diff <(ls docs/*.md | xargs -n1 basename | sort) <(grep -o '(docs/[a-z0-9-]*\.md)' README.md | sed 's%(docs/%%; s%)%%' | sort -u)
 see: docs/index.md
 -->
 
@@ -15,16 +15,18 @@ An OVOS skill that speaks the time, the date, the weekday, the month, the year a
 uv pip install --prerelease=allow ovos-skill-date-time
 ```
 
+Run the command in the Python environment that runs OVOS, then restart OVOS. These pages describe the pre-release. The stable release on PyPI is older and needs `ovos-workshop` below 8.
+
 OVOS loads the skill through the `opm.skill` entry point `ovos-skill-date-time.openvoiceos`.
 
 ## Quickstart
 
-```text
-"what time is it"                     -> It's <time>
-"how many days until march twentieth" -> It is <date>, in <num_days>
-```
+The skill speaks a line of a dialog file and fills its slot. With the clock at 14:35 on 4 March 2026, in a 12-hour session:
 
-The skill selects one line of the dialog file for each answer. The clock fills the slots. With the clock frozen at 14:35 on 4 March 2026, `<time>` is "two thirty five p.m." in a 12-hour session, and `<num_days>` is "sixteen days".
+```text
+"what time is it"                      -> time     = twenty-five to three in the afternoon
+"how many days until march twentieth"  -> num_days = sixteen days
+```
 
 ## Documentation
 
@@ -35,7 +37,7 @@ The skill selects one line of the dialog file for each answer. The clock fills t
 | [How the skill speaks the time and the date](docs/speech.md) | the writer for each slot and for each locale |
 | [Session values and settings](docs/settings.md) | the 12- or 24-hour clock, the display date, the hourly chime |
 | [The timezone source](docs/timezone.md) | the timezone for a request with and without a place |
-| [Run the tests](docs/testing.md) | unit tests, end-to-end tests with the frozen clock, strict xfail rows |
+| [Run the tests](docs/testing.md) | unit tests, end-to-end tests with the frozen clock, the docs checks |
 
 ## License and credits
 

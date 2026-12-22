@@ -44,7 +44,7 @@ A yes or no question that names a weekday ("is it Friday") gets a yes or no answ
 
 ## Days until a date or between two dates: `time_until`
 
-- "How far away is Christmas?"
+- "How many days are left until Christmas?"
 - "How many days between March first and June fifth?"
 
 A phrase with one date gives the date and the number of days from today. A phrase with two dates fills the `{start}` and `{end}` slots and gives the number of days between them.
@@ -69,6 +69,8 @@ A phrase with one date gives the date and the number of days from today. A phras
 ## The next leap year: `next_leap_year`
 
 - "When is the next leap year?"
+
+From 1 March to 31 December of the year before a leap year, the answer names the leap year after the next one. In June 2027 the answer is 2032 ([#534](https://github.com/OpenVoiceOS/ovos-skill-date-time/issues/534)).
 
 ## Leap year questions: `is_leap_year`
 

@@ -1,9 +1,9 @@
 # Run the tests
 <!-- agent-hint
-covers: unit tests, end-to-end tests with the frozen clock, the strict xfail rows, golden utterances, the docs checks
+covers: unit tests, end-to-end tests with the frozen clock, golden utterances, the docs checks
 source: test/, .github/workflows/coverage.yml, .github/workflows/ovoscope.yml
 generated: no
-verify: (p=$(grep -o '^| `[a-z]*-[A-Z]*` | `[a-z]*`' docs/testing.md | tr -d '`| ' | sort | tr '\n' ' '); c=$(grep -o '("[a-z]*-[A-Z]*", "[a-z]*")' test/end2end/test_spoken_writers.py | tr -d '()" ' | tr ',' ' ' | sed 's/ //' | sort | tr '\n' ' '); [ "$p" = "$c" ] || { echo "xfails: page [$p], code [$c]"; exit 1; }; python docs/verify_phrases.py >/dev/null || exit 1; echo OK)
+verify: (for f in $(grep -o '`test_[a-z0-9_]*\.py`' docs/testing.md | tr -d '`'); do test -f test/end2end/$f || exit 1; done; python docs/verify_phrases.py >/dev/null)
 see: speech.md
 -->
 
@@ -32,18 +32,7 @@ The expected values in `spoken_pin_rows.py` come from the grammar of each locale
 .venv/bin/python -m pytest test/end2end/test_spoken_writers.py -k en-US -q
 ```
 
-## Strict xfail rows
-
-A row where ovos-date-parser writes a form that the grammar does not allow is a strict xfail in `KNOWN_DEFECTS`. A strict xfail fails the suite when the row starts to pass, so the fix in ovos-date-parser shows at once.
-
-| Locale | Case | ovos-date-parser writes | The grammar asks for |
-| :--- | :--- | :--- | :--- |
-| `da-DK` | `date` | seks og tyve | to tusind og seksogtyve |
-| `da-DK` | `year` | seks og tyve | to tusind og seksogtyve |
-| `it-IT` | `date` | duemila ventisei | duemilaventisei |
-| `it-IT` | `year` | duemila ventisei | duemilaventisei |
-
-Danish and Italian write a compound numeral as one word. The it-IT reason cites Accademia della Crusca, consulenza 1077.
+A row where the writer gives a form that the grammar does not allow goes in `KNOWN_DEFECTS` as a strict xfail. A strict xfail fails the suite when the row starts to pass.
 
 ## Other end-to-end tests
 
@@ -59,7 +48,13 @@ Danish and Italian write a compound numeral as one word. The it-IT reason cites 
 python docs/verify_phrases.py
 ```
 
-Each page has a `verify` line in its agent hint. The line compares the values on the page with the code.
+`docs/check_examples.py` runs the examples of the README and the pages with a frozen clock, and prints what it cannot run. It needs the skill installed:
+
+```bash
+python docs/check_examples.py
+```
+
+Each page has a `verify` line in its agent hint.
 
 ---
 [← Prev](timezone.md) · [Home](index.md)
