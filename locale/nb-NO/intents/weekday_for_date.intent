@@ -1,0 +1,84 @@
+Hva er ukedagen for {date:date}
+Jeg vil gjerne vite hva slags dag {date:date} er
+fortell meg hva slags dag {date:date} er
+kan du fortelle meg hva slags dag {date:date} er
+vet du hva slags dag {date:date} er
+Jeg vil gjerne vite hva slags dag {date:date} var
+fortell meg hva slags dag {date:date} var
+kan du fortelle meg hva slags dag {date:date} var
+vet du hva slags dag {date:date} var
+Jeg vil gjerne vite hvilken dag {date:date} er
+fortell meg hvilken dag {date:date} er
+kan du fortelle meg hvilken dag {date:date} er
+vet du hvilken dag {date:date} er
+Jeg vil gjerne vite hvilken dag {date:date} var
+fortell meg hvilken dag {date:date} var
+kan du fortelle meg hvilken dag {date:date} var
+vet du hvilken dag {date:date} var
+Jeg vil gjerne vite hvilken ukedag {date:date} er
+fortell meg hvilken ukedag {date:date} er
+kan du fortelle meg hvilken ukedag {date:date} er
+vet du hvilken ukedag {date:date} er
+Jeg vil gjerne vite hvilken ukedag {date:date} var
+fortell meg hvilken ukedag {date:date} var
+kan du fortelle meg hvilken ukedag {date:date} var
+vet du hvilken ukedag {date:date} var
+fortell meg ukedagen for {date:date}
+kan du fortelle meg ukedagen for {date:date}
+vet du ukedagen for {date:date}
+hvilken dag er {date:date}
+hvilken dag var {date:date}
+hvilken dag blir {date:date}
+hvilken dag blir det {date:date}
+hvilken dag {date:date} er
+hvilken dag {date:date} var
+hvilken dag faller {date:date} på
+på hvilken dag faller {date:date}
+hvilken ukedag er {date:date}
+hvilken ukedag var {date:date}
+hvilken ukedag blir {date:date}
+hvilken ukedag blir det {date:date}
+hvilken ukedag {date:date} er
+hvilken ukedag {date:date} var
+hvilken ukedag faller {date:date} på
+på hvilken ukedag faller {date:date}
+hva slags dag er {date:date}
+hva slags dag var {date:date}
+hva slags dag blir {date:date}
+hva slags dag blir det {date:date}
+hva slags dag {date:date} er
+hva slags dag {date:date} var
+hva slags dag faller {date:date} på
+på hva slags dag faller {date:date}
+hvilken dag i uka faller {date:date} på
+hvilken dag i uken er {date:date}
+er det mandag i dag
+er det mandag
+er det tirsdag i dag
+er det tirsdag
+er det onsdag i dag
+er det onsdag
+er det torsdag i dag
+er det torsdag
+er det fredag i dag
+er det fredag
+er det lørdag i dag
+er det lørdag
+er det søndag i dag
+er det søndag
+fortell meg ukedagen
+hva er ukedagen
+hva er ukedagen i dag
+hvilken ukedag er det
+hvilken ukedag er det i dag
+hvilken dag i uka er det
+kan du fortelle meg ukedagen
+vet du ukedagen
+Fortell meg ukedagen
+hva slags ukedag er det i dag
+faller {date:date} på en {weekday}
+er {date:date} en {weekday}
+er {date:date} på en {weekday}
+var {date:date} en {weekday}
+var {date:date} på en {weekday}
+blir {date:date} en {weekday}
