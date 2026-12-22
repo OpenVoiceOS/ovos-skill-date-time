@@ -3,7 +3,6 @@ import unittest
 from datetime import datetime
 from unittest import mock
 
-import pytest
 import pytz
 from ovos_bus_client.message import Message
 from ovos_utils.fakebus import FakeBus
@@ -32,13 +31,11 @@ class TestNextLeapYearZone(unittest.TestCase):
             self.skill.handle_query_next_leap_year(Message("next_leap_year", {}))
         return speak.call_args.args[1]["year"]
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-date-time#506")
     def test_the_year_is_the_year_of_the_session(self):
         # 23:30 UTC on 31 December 2026 is 08:30 on 1 January 2027 in Tokyo
         moment = pytz.utc.localize(datetime(2026, 12, 31, 23, 30))
         self.assertEqual(self._next_leap_year(moment, "Asia/Tokyo"), 2028)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-date-time#534")
     def test_the_whole_year_before_a_leap_year(self):
         for moment in (datetime(2027, 3, 1, 12), datetime(2027, 12, 31, 12)):
             self.assertEqual(self._next_leap_year(pytz.utc.localize(moment), "UTC"), 2028)
