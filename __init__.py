@@ -41,12 +41,36 @@ from timezonefinder import TimezoneFinder
 
 from ovos_skill_date_time.speech import spoken_date, spoken_day_month, spoken_time, spoken_year
 
-# the chronologia constructions that recur, and how far back the last occurrence lies
-PAST_PERIODS = {
-    "weekday_ref": datetime.timedelta(days=7),
-    "calendar_date": datetime.timedelta(days=365),
-    "holiday_ref": datetime.timedelta(days=365),
-}
+# the chronologia constructions that come back every year
+YEARLY = ("calendar_date", "holiday_ref")
+
+
+def last_yearly(read, now):
+    """Return the last occurrence, up to ``now``, of a date that comes back yearly.
+
+    ``read`` gives the first (naive start, value) from an anchor on, or None.
+    It starts at the day after ``now`` in an earlier year. One year back is
+    not always enough: 29 February comes back after four or eight years, and
+    a movable holiday can miss a year. A movable holiday can also come twice
+    in that year, so the reading moves forward to the last one.
+    """
+    naive_now = now.replace(tzinfo=None)
+    midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    tomorrow = midnight + datetime.timedelta(days=1)
+    for years in range(1, 9):
+        if tomorrow.month == 2 and tomorrow.day == 29:
+            anchor = tomorrow.replace(year=tomorrow.year - years, month=3, day=1)
+        else:
+            anchor = tomorrow.replace(year=tomorrow.year - years)
+        last = None
+        found = read(anchor)
+        while found and found[0] <= naive_now and (last is None or found[0] > last[0]):
+            last = found
+            found = read(midnight.replace(year=last[0].year, month=last[0].month, day=last[0].day)
+                         + datetime.timedelta(days=1))
+        if last:
+            return last[1]
+    return None
 
 
 def wall_clock(moment, now):
@@ -331,9 +355,10 @@ class TimeSkill(OVOSSkill):
         chronologia reads a weekday or a date as its next occurrence and
         leaves the tense to the caller (ruling 16). In a ``past`` sentence
         ("which date was friday at 3") such a reading that is still to come
-        is read again from the day after the same day one period earlier,
-        which gives the last occurrence before now. So "friday" said on a
-        Friday is today, at any hour (ruling 6).
+        is read again from an earlier day, which gives the last occurrence
+        before now: six days back for a weekday, and ``last_yearly`` for a
+        date or a holiday. So "friday" said on a Friday is today, at any
+        hour (ruling 6).
         """
         naive_now = now.replace(tzinfo=None)
         try:
@@ -349,13 +374,20 @@ class TimeSkill(OVOSSkill):
                 if construction == "open_range":
                     span = next((c.span for c in candidates[1:] if c.span.end == span.end),
                                 span)
-                elif ahead and construction in PAST_PERIODS:
-                    day_after = now - PAST_PERIODS[construction] + datetime.timedelta(days=1)
+                elif ahead and construction == "weekday_ref":
+                    day_after = now - datetime.timedelta(days=6)
                     earlier = day_after.replace(hour=0, minute=0, second=0, microsecond=0)
                     found = extract_timespan(text, self.lang, earlier)
                     before = wall_clock(found.span.start_datetime, now) if found else None
                     if before and before < naive_now:
                         span = found.span
+                elif ahead and construction in YEARLY:
+                    def read(anchor):
+                        found = extract_timespan(text, self.lang, anchor)
+                        start = wall_clock(found.span.start_datetime, now) if found else None
+                        return (start, found.span) if start else None
+
+                    span = last_yearly(read, now) or span
         except Exception:
             self.log.exception(f"failed to extract date from '{text}'")
             return None
@@ -466,9 +498,21 @@ class TimeSkill(OVOSSkill):
         return None if re.search(r"\d", utterance) else now
 
     def _get_named_holiday(self, utterance: str, now) -> Optional[datetime.datetime]:
-        """Return the next date of the holiday the utterance names, or None."""
-        found = extract_holiday_date(utterance, self.lang, ref_date=now.date())
-        return datetime.datetime.combine(found[0], now.timetz()) if found else None
+        """Return the date of the holiday the utterance names, or None.
+
+        It is the next occurrence, and the last one in the past tense.
+        """
+        def read(anchor):
+            found = extract_holiday_date(utterance, self.lang, ref_date=anchor.date())
+            return (datetime.datetime.combine(found[0], datetime.time()), found[0]) if found else None
+
+        found = read(now)
+        if found is None:
+            return None
+        start, day = found
+        if start > now.replace(tzinfo=None) and self._is_past(utterance):
+            day = last_yearly(read, now) or day
+        return datetime.datetime.combine(day, now.timetz())
 
     def _render_weekday(self, weekday_index: int) -> str:
         """Render a localized weekday from a weekday index."""

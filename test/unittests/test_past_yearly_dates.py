@@ -7,7 +7,6 @@ import unittest
 from datetime import datetime
 from unittest import mock
 
-import pytest
 import pytz
 from ovos_bus_client.message import Message
 from ovos_utils.fakebus import FakeBus
@@ -15,7 +14,6 @@ from ovos_utils.fakebus import FakeBus
 from ovos_skill_date_time import TimeSkill
 
 ZONE = pytz.timezone("Europe/Lisbon")
-DEFECT = pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-date-time#499")
 
 
 class TestPastYearlyDates(unittest.TestCase):
@@ -49,48 +47,39 @@ class TestPastYearlyDates(unittest.TestCase):
     def _date(self, utterance, now):
         return self._ask(self.skill.handle_query_date, utterance, now)[1]
 
-    @DEFECT
     def test_a_holiday_in_the_weekday_intent(self):
         self.assertEqual(self._weekday("what day was christmas", (2026, 12, 26, 12)),
                          ("weekday_at_date_past", "2026-12-25"))
 
-    @DEFECT
     def test_a_yes_no_question_about_a_holiday(self):
         self.assertEqual(self._weekday("was christmas a friday", (2026, 12, 26, 12)),
                          ("weekday_matches_date_past_yes", "2026-12-25"))
 
-    @DEFECT
     def test_the_weekday_of_29_february(self):
         self.assertEqual(self._weekday("what day was february 29", (2025, 6, 1, 12)),
                          ("weekday_at_date_past", "2024-02-29"))
 
-    @DEFECT
     def test_the_date_of_29_february(self):
         self.assertEqual(self._date("what was the date on february 29", (2025, 6, 1, 12)),
                          "2024-02-29")
 
-    @DEFECT
     def test_29_february_on_the_day_before_it(self):
         self.assertEqual(self._date("what was the date on february 29", (2028, 2, 28, 12)),
                          "2024-02-29")
 
-    @DEFECT
     def test_the_date_of_tomorrow_after_a_29_february(self):
         self.assertEqual(self._weekday("what day of the week was may 15", (2028, 5, 14, 12)),
                          ("weekday_at_date_past", "2027-05-15"))
 
-    @DEFECT
     def test_the_day_after_1_march_in_a_leap_year(self):
         self.assertEqual(self._weekday("what day of the week was march 2", (2028, 3, 1, 12)),
                          ("weekday_at_date_past", "2027-03-02"))
 
-    @DEFECT
     def test_a_movable_holiday_that_came_twice_in_a_year(self):
         # both 20 April 2025 and 5 April 2026 lie in the year before
         self.assertEqual(self._date("what was the date on easter", (2026, 4, 9, 12)),
                          "2026-04-05")
 
-    @DEFECT
     def test_a_movable_holiday_that_did_not_come_in_a_year(self):
         # 31 March 2024 is more than a year back, 20 April 2025 is still to come
         self.assertEqual(self._date("what was the date on easter", (2025, 4, 10, 12)),
