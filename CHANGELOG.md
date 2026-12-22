@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.14.0a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.0a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.13.4a1...1.14.0a1)
+
+**Merged pull requests:**
+
+- feat\(locale\): add pt-PT and pt-BR date phrase resources [\#531](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/531) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- translate\(da-DK\): vouch for the store-example intent lines [\#530](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/530) ([andlo](https://github.com/andlo))
+- translate\(sv-SE\): extend intents and add missing files [\#529](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/529) ([andlo](https://github.com/andlo))
+- feat: Norwegian Bokmål \(nb-NO\), machine translated [\#528](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/528) ([andlo](https://github.com/andlo))
+- translate\(da-DK\): add missing files, fix and extend intents [\#527](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/527) ([andlo](https://github.com/andlo))
+
 ## [1.13.4a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.13.4a1) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.13.3a1...1.13.4a1)
@@ -315,10 +327,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.10a2...1.10.10a3)
 
-**Merged pull requests:**
-
-- translate\(de-DE\): rewrite date\_future\_weekend.intent, keeping the bare genitive forms [\#415](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/415) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.10.10a2](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.10.10a2) (2026-09-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.10a1...1.10.10a2)
@@ -327,10 +335,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.9a14...1.10.10a1)
 
-**Merged pull requests:**
-
-- fix\(da-DK,it-IT\): the offset lines that join a noun to its preposition [\#416](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/416) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.10.9a14](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.10.9a14) (2026-09-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.9a13...1.10.9a14)
@@ -338,10 +342,6 @@
 ## [1.10.9a13](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.10.9a13) (2026-09-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.9a12...1.10.9a13)
-
-**Merged pull requests:**
-
-- translate\(de-DE\): the eight new current\_date phrasings from \#396 [\#414](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/414) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.10.9a12](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.10.9a12) (2026-09-28)
 
