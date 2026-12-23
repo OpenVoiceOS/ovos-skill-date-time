@@ -122,6 +122,24 @@ class TestChronologiaReading(unittest.TestCase):
                 found = self.skill._parse_date(text, NOW)
             self.assertEqual(found.replace(tzinfo=None), datetime(2027, 1, 1), (lang, text))
 
+    def test_elapsed_time_across_clock_changes(self):
+        for zone, local, phrase, minutes in (
+                ("Europe/Berlin", datetime(2026, 3, 29, 1, 30), "in two hours", 120),
+                ("Europe/Lisbon", datetime(2026, 10, 25, 0, 30), "in 2 hours", 120),
+                ("Europe/Berlin", datetime(2026, 3, 29, 1, 30), "in 45 minutes", 45),
+                ("Europe/Berlin", datetime(2026, 3, 29, 1, 30), "in 24 hours", 1440)):
+            now = pytz.timezone(zone).localize(local)
+            with self.subTest(zone=zone, phrase=phrase):
+                found = self._future_time(f"what time will it be {phrase}", now)
+                expected = now.tzinfo.normalize(now + timedelta(minutes=minutes))
+                self.assertEqual(found, expected)
+                self.assertEqual(found.utcoffset(), expected.utcoffset())
+
+    def test_a_calendar_day_keeps_the_wall_clock_across_dst(self):
+        now = ZONE.localize(datetime(2026, 3, 29, 1, 30))
+        found = self._future_time("what time will it be in one day", now)
+        self.assertEqual(found, ZONE.localize(datetime(2026, 3, 30, 1, 30)))
+
     def test_a_date_in_another_season_takes_the_offset_of_its_own_date(self):
         # Copenhagen keeps CEST (+02:00) on 17 October and CET (+01:00) on 1 January
         clock, lang = self._patched("en-US", NOW)
