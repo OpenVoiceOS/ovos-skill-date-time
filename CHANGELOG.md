@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.14.1a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.1a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.0a1...1.14.1a1)
+
+**Merged pull requests:**
+
+- ci: publish the alpha when a fork pull request is merged [\#541](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/541) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: count sub-day relative offsets as elapsed time across DST [\#532](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/532) ([hunkyukang](https://github.com/hunkyukang))
+
 ## [1.14.0a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.0a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.13.4a1...1.14.0a1)
@@ -613,15 +622,15 @@
 
 ## [1.1.17a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.17a1) (2026-08-26)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a2...1.1.17a1)
-
-## [1.1.16a2](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.16a2) (2026-08-25)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a3...1.1.16a2)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a3...1.1.17a1)
 
 ## [1.1.16a3](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.16a3) (2026-08-25)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a1...1.1.16a3)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a2...1.1.16a3)
+
+## [1.1.16a2](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.16a2) (2026-08-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a1...1.1.16a2)
 
 ## [1.1.16a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.16a1) (2026-08-13)
 
