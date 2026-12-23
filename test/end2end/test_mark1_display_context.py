@@ -49,13 +49,11 @@ def lost_context(messages):
             or DEVICE not in (m.context.get("source"), m.context.get("destination"))]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-date-time#552")
 @pytest.mark.parametrize("utterance, intent, topic", REQUESTS)
 def test_no_message_loses_its_context(minicroft, utterance, intent, topic):
     assert lost_context(ask(minicroft, utterance, intent)) == []
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-date-time#552")
 @pytest.mark.parametrize("utterance, intent, topic", REQUESTS)
 def test_the_display_message_names_the_skill(minicroft, utterance, intent, topic):
     shown = [m for m in ask(minicroft, utterance, intent) if m.msg_type == topic]

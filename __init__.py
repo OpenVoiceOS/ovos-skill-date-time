@@ -22,7 +22,7 @@ from typing import Dict, Iterable, Optional
 
 import geocoder
 import pytz
-from ovos_bus_client.message import Message
+from ovos_bus_client.message import Message, dig_for_message
 from chronologia import extract_candidates, extract_duration, extract_timespan
 from ovos_date_parser import nice_time, nice_duration, \
     date_time_format, nice_weekday, nice_month, nice_day, extract_holiday_date
@@ -1156,8 +1156,8 @@ class TimeSkill(OVOSSkill):
     def show_date_mark1(self, dt: datetime.datetime):
         show = self.get_display_date(anchor_date=dt)
         LOG.debug(f"sending date to mk1 {show}")
-        self.bus.emit(Message("ovos.mk1.display_date",
-                              {"text": show}))
+        message = dig_for_message() or Message("")
+        self.bus.emit(message.forward("ovos.mk1.display_date", {"text": show}))
 
     def show_date_gui(self, dt: datetime.datetime, location: str):
         self.gui.clear()
@@ -1180,7 +1180,8 @@ class TimeSkill(OVOSSkill):
 
     def show_time_mark1(self, display_time: str):
         LOG.debug(f"Emitting ovos.mk1.display_time with time: {display_time}")
-        self.bus.emit(Message("ovos.mk1.display_time", {"text": display_time}))
+        message = dig_for_message() or Message("")
+        self.bus.emit(message.forward("ovos.mk1.display_time", {"text": display_time}))
 
     def show_time_gui(self, display_time):
         """ Display time on the GUI. """
