@@ -273,6 +273,12 @@ class TestWeekdayForDate(unittest.TestCase):
             self.assertEqual(key, "weekday_at_date_past", utterance)
             self.assertEqual(data["weekday"], nice_weekday(datetime(2026, 5, 15), lang=lang))
 
+    def test_a_persian_future_verb_is_not_the_past_verb_inside_it(self):
+        # "khahad bud" (will be) ends in "bud" (was); 15 May 2027 is a Saturday
+        key, data = self._slotless("15 مه چه روزی خواهد بود", "fa-IR")
+        self.assertEqual(key, "weekday_at_date_future")
+        self.assertEqual(data["weekday"], nice_weekday(datetime(2027, 5, 15), lang="fa-IR"))
+
     def test_a_slotless_request_names_its_date(self):
         key, data = self._slotless("welcher wochentag ist morgen", "de-DE")
         self.assertEqual(key, "weekday_at_date_future")
