@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.14.2a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.2a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.1a1...1.14.2a1)
+
+**Merged pull requests:**
+
+- fix: a past-tense yearly date gets its last occurrence [\#536](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/536) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: the next leap year is the first one after the session year [\#535](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/535) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.14.1a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.1a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.0a1...1.14.1a1)
