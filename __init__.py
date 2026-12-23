@@ -24,7 +24,7 @@ import geocoder
 import pytz
 from ovos_bus_client.message import Message
 from chronologia import extract_candidates, extract_duration, extract_timespan
-from ovos_date_parser import nice_time, nice_duration, \
+from ovos_date_parser import nice_time, \
     date_time_format, nice_weekday, nice_month, nice_day, extract_holiday_date
 from ovos_utils import classproperty
 from ovos_utils.log import LOG
@@ -39,7 +39,8 @@ from ovos_workshop.resource_files import ResourceFile
 from ovos_workshop.skills import OVOSSkill
 from timezonefinder import TimezoneFinder
 
-from ovos_skill_date_time.speech import spoken_date, spoken_day_month, spoken_time, spoken_year
+from ovos_skill_date_time.speech import spoken_date, spoken_day_month, spoken_days, \
+    spoken_time, spoken_year
 
 # the chronologia constructions that come back every year
 YEARLY = ("calendar_date", "holiday_ref")
@@ -875,13 +876,13 @@ class TimeSkill(OVOSSkill):
                                      second=0, microsecond=0)
             num_days = (day_date - today_date).days
             if num_days >= 0:
-                speak_num_days = nice_duration(num_days * 86400, lang=self.lang)
+                speak_num_days = spoken_days(num_days, self.lang)
                 self.speak_dialog("date_relative_future",
                                   {"date": speak_date,
                                    "num_days": speak_num_days})
             else:
                 # if in the past, make positive before getting duration
-                speak_num_days = nice_duration(num_days * -86400, lang=self.lang)
+                speak_num_days = spoken_days(-num_days, self.lang)
                 self.speak_dialog("date_relative_past",
                                   {"date": speak_date,
                                    "num_days": speak_num_days})
@@ -1031,7 +1032,7 @@ class TimeSkill(OVOSSkill):
                 "date": spoken_date(start, self.lang, now=now)})
             return
         self.speak_dialog("days_between", {
-            "num_days": nice_duration(num_days * 86400, lang=self.lang).strip(),
+            "num_days": spoken_days(num_days, self.lang),
             "from_date": spoken_date(start, self.lang, now=now),
             "to_date": spoken_date(end, self.lang, now=now)})
 
