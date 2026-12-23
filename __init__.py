@@ -88,8 +88,9 @@ class TimeSkill(OVOSSkill):
     def runtime_requirements(self):
         """The skill loads and answers offline.
 
-        Only the lookup of a named place asks the internet, and the place
-        tables of the locale are its offline fallback.
+        Only the lookup of a named place asks the internet. Offline, the place
+        tables of the locale and a match on the pytz zone names are its
+        fallback.
         """
         return RuntimeRequirements(internet_before_load=False,
                                    network_before_load=False,
