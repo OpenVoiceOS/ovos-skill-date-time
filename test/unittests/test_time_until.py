@@ -70,6 +70,17 @@ class TestTimeUntil(unittest.TestCase):
         self.assertEqual(key, "days_between")
         self.assertEqual(data["num_days"], "ninety six days")
 
+    def test_aragonese_counts_the_days(self):
+        key, data = self._ask("1 de marzo de 2027", "5 de chunyo de 2027", "an")
+        self.assertEqual((key, data["num_days"]), ("days_between", "96 días"))
+        key, data = self._ask("1 de marzo de 2027", "2 de marzo de 2027", "an")
+        self.assertEqual((key, data["num_days"]), ("days_between", "1 día"))
+
+    def test_aragonese_says_how_far_a_date_is(self):
+        key, data = self._handle(Message(
+            "time_until", {"utterance": "cuántas días quedan dica 1 de chinero de 2027"}), "an")
+        self.assertEqual((key, data["num_days"]), ("date_relative_future", "96 días"))
+
     def test_order_does_not_matter(self):
         key, data = self._ask("june 5 2027", "march 1 2027")
         self.assertEqual(key, "days_between")

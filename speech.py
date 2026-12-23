@@ -5,7 +5,11 @@ from typing import Optional
 
 from chronologia.spoken import UnsupportedForm, spoken_date as _date, \
     spoken_time as _time, spoken_year as _year, writes
-from ovos_date_parser import nice_date, nice_time, nice_year
+from ovos_date_parser import nice_date, nice_duration, nice_time, nice_year
+
+# "one day", "days" for a language with no duration writer: Aragonese, as in
+# "en 3 días" of locale/an/date.entity
+DAY_NOUN = {"an": ("día", "días")}
 
 
 def spoken_date(dt: datetime.datetime, lang: str,
@@ -54,3 +58,11 @@ def spoken_year(dt: datetime.datetime, lang: str) -> str:
         except UnsupportedForm:
             pass
     return nice_year(dt, lang=lang)
+
+
+def spoken_days(count: int, lang: str) -> str:
+    """A number of days, for example "sixteen days"."""
+    noun = DAY_NOUN.get(lang.split("-")[0].lower())
+    if noun:
+        return f"{count} {noun[count != 1]}"
+    return nice_duration(count * 86400, lang=lang).strip()
