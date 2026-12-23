@@ -1,8 +1,8 @@
 # Changelog
 
-## [1.14.2a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.2a1) (2026-12-23)
+## [1.14.3a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.3a1) (2026-12-23)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.1a1...1.14.2a1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.1a1...1.14.3a1)
 
 **Merged pull requests:**
 
