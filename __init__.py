@@ -1062,16 +1062,9 @@ class TimeSkill(OVOSSkill):
 
     @intent_handler("next_leap_year.intent")
     def handle_query_next_leap_year(self, message):
-        """
-        Handles the intent to provide the year of the next leap year.
-        
-        Determines the next leap year based on the current date and speaks the result to the user.
-        """
-        now = self.get_datetime()
-        leap_date = now_local().replace(month=2, day=28)
-        year = now.year if now <= leap_date else now.year + 1
-        next_leap_year = get_next_leap_year(year)
-        self.speak_dialog('next_leap_year', {'year': next_leap_year})
+        """Speak the first leap year after the current year of the session."""
+        year = get_next_leap_year(self.get_datetime().year)
+        self.speak_dialog('next_leap_year', {'year': year})
 
     @intent_handler("is_leap_year.intent")
     def handle_is_leap_year(self, message):
