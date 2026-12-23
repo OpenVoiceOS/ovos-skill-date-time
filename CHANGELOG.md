@@ -1,8 +1,20 @@
 # Changelog
 
+## [1.14.3a2](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.3a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.3a1...1.14.3a2)
+
+**Merged pull requests:**
+
+- test: cover the ovos-date-parser fallback for UnsupportedForm [\#538](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/538) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.14.3a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.3a1) (2026-12-23)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.1a1...1.14.3a1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.2a1...1.14.3a1)
+
+## [1.14.2a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.2a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.1a1...1.14.2a1)
 
 **Merged pull requests:**
 
@@ -631,15 +643,15 @@
 
 ## [1.1.17a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.17a1) (2026-08-26)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a3...1.1.17a1)
-
-## [1.1.16a3](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.16a3) (2026-08-25)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a2...1.1.16a3)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a2...1.1.17a1)
 
 ## [1.1.16a2](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.16a2) (2026-08-25)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a1...1.1.16a2)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a3...1.1.16a2)
+
+## [1.1.16a3](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.16a3) (2026-08-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a1...1.1.16a3)
 
 ## [1.1.16a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.16a1) (2026-08-13)
 
