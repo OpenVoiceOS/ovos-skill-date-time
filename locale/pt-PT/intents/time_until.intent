@@ -10,8 +10,8 @@ quando é a anterior {date:date}
 quando é a próxima {date:date}
 quando é a última {date:date}
 quando é {date:date}
-quantas dias restam antes {date:date}
-quantas dias restam até {date:date}
+quantos dias restam antes {date:date}
+quantos dias restam até {date:date}
 quantas horas restam antes {date:date}
 quantas horas restam até {date:date}
 quantas semanas restam antes {date:date}
