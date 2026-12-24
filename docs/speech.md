@@ -7,7 +7,7 @@ verify: python docs/check_examples.py
 see: settings.md, testing.md
 -->
 
-The skill reads the date in a request with chronologia. It writes the time, the date and the year with the functions in `speech.py`, and each other spoken value with an `ovos_date_parser.nice_*` function. With the clock frozen at Wednesday 4 March 2026, 14:35, Europe/Lisbon, and a 12-hour session, the en-US skill fills the slots like this with chronologia 0.66.0a1:
+The skill reads the date in a request with chronologia. It writes the time, the date, the year and the number of days with the functions in `speech.py`, and each other spoken value with an `ovos_date_parser.nice_*` function. With the clock frozen at Wednesday 4 March 2026, 14:35, Europe/Lisbon, and a 12-hour session, the en-US skill fills the slots like this with chronologia 0.66.0a1:
 
 ```text
 "what time is it"                          -> time     = twenty-five to three in the afternoon
@@ -31,7 +31,7 @@ The skill reads the date in a request with chronologia. It writes the time, the 
 | `nice_weekday` | `{weekday}` | `weekday_current`, `weekday_at_date_future`, `weekday_at_date_past` |
 | `nice_month` | `{month}` | `month_current` |
 | `spoken_year` | `{year}` | `year_current` |
-| `nice_duration` | `{num_days}` | `date_relative_future`, `date_relative_past`, `days_between` |
+| `spoken_days` | `{num_days}` | `date_relative_future`, `date_relative_past`, `days_between` |
 | `nice_day` | `{day}` | `day_current` |
 
 `handle_current_day` uses `spoken_date`. When `nice_date` has no date format for the language, it raises `KeyError` or `NotImplementedError`, and the skill speaks `day_current` with `nice_day`.
@@ -61,7 +61,7 @@ The skill imports `extract_candidates`, `extract_duration` and `extract_timespan
 python -c 'import os; from chronologia.spoken import writes; print([l for l in sorted(os.listdir("locale")) if writes(l)])'
 ```
 
-A date with a reference day always goes to `nice_date`, which says "today" or "tomorrow" and drops the year that the date shares with the reference day. Each day count (`{num_days}`) uses `nice_duration`.
+A date with a reference day always goes to `nice_date`, which says "today" or "tomorrow" and drops the year that the date shares with the reference day. Each day count (`{num_days}`) uses `spoken_days`, which calls `nice_duration` for each language except Aragonese.
 
 The 12- or 24-hour clock comes from the session `time_format`.
 

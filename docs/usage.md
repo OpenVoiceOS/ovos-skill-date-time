@@ -70,7 +70,7 @@ A phrase with one date gives the date and the number of days from today. A phras
 
 - "When is the next leap year?"
 
-From 1 March to 31 December of the year before a leap year, the answer names the leap year after the next one. In June 2027 the answer is 2032 ([#534](https://github.com/OpenVoiceOS/ovos-skill-date-time/issues/534)).
+The answer is the first leap year after the current year. In June 2027 the answer is 2028.
 
 ## Leap year questions: `is_leap_year`
 
