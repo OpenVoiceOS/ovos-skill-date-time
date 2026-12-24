@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.14.6a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.6a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.5a1...1.14.6a1)
+
+**Merged pull requests:**
+
+- fix: address the Mark 1 display messages to the device that asked [\#553](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/553) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.14.5a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.5a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.4a1...1.14.5a1)
@@ -275,10 +283,6 @@
 ## [1.11.6a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.11.6a1) (2026-10-04)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.11.5a1...1.11.6a1)
-
-**Merged pull requests:**
-
-- fix\(locale\): every store example reaches an intent in all 18 locales [\#433](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/433) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.11.5a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.11.5a1) (2026-10-04)
 
@@ -659,15 +663,15 @@
 
 ## [1.1.17a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.17a1) (2026-08-26)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a3...1.1.17a1)
-
-## [1.1.16a3](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.16a3) (2026-08-25)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a2...1.1.16a3)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a2...1.1.17a1)
 
 ## [1.1.16a2](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.16a2) (2026-08-25)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a1...1.1.16a2)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a3...1.1.16a2)
+
+## [1.1.16a3](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.16a3) (2026-08-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.1.16a1...1.1.16a3)
 
 ## [1.1.16a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.1.16a1) (2026-08-13)
 
