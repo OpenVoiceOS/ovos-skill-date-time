@@ -265,6 +265,20 @@ class TestWeekdayForDate(unittest.TestCase):
                 key, _ = self._slotless(utterance, lang)
                 self.assertEqual(key, expected, (lang, utterance))
 
+    def test_a_past_tense_question_gets_the_last_occurrence(self):
+        # 15 May 2026 is a Friday, 15 May 2027 a Saturday
+        for lang, utterance in (("ru-RU", "какой день недели был 15 мая"),
+                                ("fa-IR", "15 مه چه روزی بود")):
+            key, data = self._slotless(utterance, lang)
+            self.assertEqual(key, "weekday_at_date_past", utterance)
+            self.assertEqual(data["weekday"], nice_weekday(datetime(2026, 5, 15), lang=lang))
+
+    def test_a_persian_future_verb_is_not_the_past_verb_inside_it(self):
+        # "khahad bud" (will be) ends in "bud" (was); 15 May 2027 is a Saturday
+        key, data = self._slotless("15 مه چه روزی خواهد بود", "fa-IR")
+        self.assertEqual(key, "weekday_at_date_future")
+        self.assertEqual(data["weekday"], nice_weekday(datetime(2027, 5, 15), lang="fa-IR"))
+
     def test_a_slotless_request_names_its_date(self):
         key, data = self._slotless("welcher wochentag ist morgen", "de-DE")
         self.assertEqual(key, "weekday_at_date_future")

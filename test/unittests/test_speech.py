@@ -2,7 +2,12 @@
 for other locales and for dates relative to a reference day."""
 import datetime
 import unittest
+from unittest import mock
 
+from chronologia.spoken import UnsupportedForm, spoken_time as chronologia_time, writes
+from ovos_date_parser import nice_date, nice_time, nice_year
+
+from ovos_skill_date_time import speech
 from ovos_skill_date_time.speech import spoken_date, spoken_day_month, \
     spoken_time, spoken_year
 
@@ -48,6 +53,28 @@ class TestSpeech(unittest.TestCase):
         self.assertEqual(spoken_year(DT, "en-US"), "twenty twenty-six")
         self.assertEqual(spoken_time(DT, "en-US", use_24hour=False),
                          "twenty-five to three in the afternoon")
+
+    def test_a_clock_form_chronologia_does_not_write_comes_from_ovos_date_parser(self):
+        # chronologia writes eu-ES and tr-TR, but not their 12-hour phrase
+        for lang in ("eu-ES", "tr-TR"):
+            self.assertTrue(writes(lang), lang)
+            with self.assertRaises(UnsupportedForm):
+                chronologia_time(lang, DT.hour, DT.minute, clock="12h",
+                                 style="phrase", period=True)
+            self.assertEqual(spoken_time(DT, lang, use_24hour=False),
+                             nice_time(DT, lang=lang, speech=True, use_24hour=False,
+                                       use_ampm=True), lang)
+
+    def test_a_date_form_chronologia_does_not_write_comes_from_ovos_date_parser(self):
+        # no shipped locale has such a date, so the writer is made to refuse it
+        refuse = mock.Mock(side_effect=UnsupportedForm("en-US", "date", "a test"))
+        with mock.patch.object(speech, "_date", refuse), \
+                mock.patch.object(speech, "_year", refuse):
+            self.assertEqual(spoken_date(DT, "en-US"), nice_date(DT, lang="en-US"))
+            self.assertEqual(spoken_day_month(DT, "en-US"),
+                             ", ".join(nice_date(DT, lang="en-US").split(", ")[:2]))
+            self.assertEqual(spoken_year(DT, "en-US"), nice_year(DT, lang="en-US"))
+        self.assertEqual(refuse.call_count, 3)
 
 
 if __name__ == "__main__":
