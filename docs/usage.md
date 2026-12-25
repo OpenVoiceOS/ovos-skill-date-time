@@ -44,7 +44,7 @@ A yes or no question that names a weekday ("is it Friday") gets a yes or no answ
 
 ## Days until a date or between two dates: `time_until`
 
-- "How far away is Christmas?"
+- "How many days are left until Christmas?"
 - "How many days between March first and June fifth?"
 
 A phrase with one date gives the date and the number of days from today. A phrase with two dates fills the `{start}` and `{end}` slots and gives the number of days between them.
@@ -69,6 +69,8 @@ A phrase with one date gives the date and the number of days from today. A phras
 ## The next leap year: `next_leap_year`
 
 - "When is the next leap year?"
+
+The answer is the first leap year after the current year. In June 2027 the answer is 2028.
 
 ## Leap year questions: `is_leap_year`
 
