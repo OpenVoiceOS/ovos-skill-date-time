@@ -111,12 +111,17 @@ class TimeSkill(OVOSSkill):
 
     @classproperty
     def runtime_requirements(self):
-        """this skill does not need internet"""
+        """The skill loads and answers offline.
+
+        Only the lookup of a named place asks the internet. Offline, the place
+        tables of the locale and a match on the pytz zone names are its
+        fallback.
+        """
         return RuntimeRequirements(internet_before_load=False,
                                    network_before_load=False,
                                    gui_before_load=False,
-                                   requires_internet=False,
-                                   requires_network=False,
+                                   requires_internet=True,
+                                   requires_network=True,
                                    requires_gui=False,
                                    no_internet_fallback=True,
                                    no_network_fallback=True,
@@ -659,8 +664,7 @@ class TimeSkill(OVOSSkill):
             if self.ask_yesno("did_you_mean_timezone",
                               data={"zone_name": say}) == "yes":
                 return pytz.timezone(best[1])
-        else:
-            return None
+        return None
 
     def get_timezone_in_location(self, location_string: str) -> datetime.tzinfo:
         """Get the timezone for a given location using multiple fallback strategies.
