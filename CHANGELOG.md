@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.14.8a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.8a1) (2026-12-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.7a1...1.14.8a1)
+
+**Merged pull requests:**
+
+- fix: say the word for o'clock in Finnish and Turkish and the right verb in Basque [\#560](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/560) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.14.7a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.7a1) (2026-12-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.6a2...1.14.7a1)
@@ -364,10 +372,6 @@
 ## [1.11.0a2](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.11.0a2) (2026-09-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.11.0a1...1.11.0a2)
-
-**Merged pull requests:**
-
-- test\(de-DE\): re-cut the 22 golden rows that quote removed intent lines [\#440](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/440) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.11.0a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.11.0a1) (2026-09-28)
 
