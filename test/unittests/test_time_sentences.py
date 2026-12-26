@@ -239,7 +239,7 @@ def _sentences(skill, lang, dialog, clock, hour, minute=0):
       "Són dos quarts de dues del migdia"},
      {"Seran dos quarts de dues del migdia"}),
     ("ca-ES", "half", 14, 0,
-     {"Ara mateix són les dues del migdia", "Són les dues de la tarda"},
+     {"Ara mateix són les dues del migdia", "Són les dues del migdia"},
      {"Seran les dues del migdia"}),
     ("ca-ES", "full", 0, 0,
      {"Ara mateix són les zero hores", "Són les zero hores"},
