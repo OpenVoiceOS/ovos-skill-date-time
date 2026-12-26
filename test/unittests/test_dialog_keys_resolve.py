@@ -31,6 +31,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from ovos_skill_date_time.speech import OTHER_SENTENCE
+
 ROOT = Path(__file__).resolve().parents[2]
 LOCALE_DIR = ROOT / "locale"
 SKILL_CODE = ROOT / "__init__.py"
@@ -49,6 +51,14 @@ SPEAK_CALLS = {
 # Dialog keys that a locale does not ship yet. A handler in these locales
 # speaks the raw key. Remove a key here when its translation lands.
 KNOWN_GAPS = {}
+
+# Dialog keys that the skill speaks only in the languages of
+# ``speech.OTHER_SENTENCE``.
+OTHER_KEYS = {"time_current_other", "time_future_other"}
+
+
+def keys_of(lang, keys):
+    return keys if lang.split("-")[0] in OTHER_SENTENCE else keys - OTHER_KEYS
 
 
 def _call_name(node):
@@ -232,7 +242,7 @@ def handle_month(self, **kwargs):
         new_gaps, stale_gaps = [], []
         for lang in shipped_locales():
             present = {p.stem for p in (LOCALE_DIR / lang).rglob("*.dialog")}
-            missing = self.keys - present
+            missing = keys_of(lang, self.keys) - present
             allowed = set(KNOWN_GAPS.get(lang, ()))
             new_gaps += [f"{lang}/{k}.dialog" for k in sorted(missing - allowed)]
             stale_gaps += [f"{lang}/{k}" for k in sorted(allowed - missing)]
@@ -289,7 +299,7 @@ class TestSpokenDialogKeysRender(unittest.TestCase):
         failures = []
         for lang in shipped_locales():
             allowed = set(KNOWN_GAPS.get(lang, ()))
-            for key in sorted(self.keys - allowed):
+            for key in sorted(keys_of(lang, self.keys) - allowed):
                 spoken = self._render(lang, key)
                 if spoken.strip() in raw_key_forms(key):
                     failures.append(f"{lang}: {key!r} -> {spoken!r}")

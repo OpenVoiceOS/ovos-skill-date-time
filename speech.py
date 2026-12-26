@@ -11,6 +11,13 @@ from ovos_date_parser import nice_date, nice_duration, nice_time, nice_year
 # "en 3 días" of locale/an/date.entity
 DAY_NOUN = {"an": ("día", "días")}
 
+# The ends of the spoken times that take the sentences of time_*_other.dialog.
+# Basque: the verb is singular ("ordu bata da", "hirurak dira"; Euskaltzaindia,
+# 35. araua). Finnish and Turkish: midnight and noon take no word for "o'clock"
+OTHER_SENTENCE = {"eu": ("ordu bata", "zero ordua"),
+                  "fi": ("keskiyö", "keskipäivä"),
+                  "tr": ("gece yarısı", "öğle")}
+
 
 def spoken_date(dt: datetime.datetime, lang: str,
                 now: Optional[datetime.datetime] = None,
@@ -49,6 +56,10 @@ def spoken_time(dt: datetime.datetime, lang: str, use_24hour: bool) -> str:
             pass
     return nice_time(dt, lang=lang, speech=True, use_24hour=use_24hour,
                      use_ampm=not use_24hour)
+
+
+def takes_other_sentence(time: str, lang: str) -> bool:
+    return time.endswith(OTHER_SENTENCE.get(lang.split("-")[0].lower(), ()))
 
 
 def spoken_year(dt: datetime.datetime, lang: str) -> str:

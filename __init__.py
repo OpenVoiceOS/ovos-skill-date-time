@@ -40,7 +40,7 @@ from ovos_workshop.skills import OVOSSkill
 from timezonefinder import TimezoneFinder
 
 from ovos_skill_date_time.speech import spoken_date, spoken_day_month, spoken_days, \
-    spoken_time, spoken_year
+    spoken_time, spoken_year, takes_other_sentence
 
 # the chronologia constructions that come back every year
 YEARLY = ("calendar_date", "holiday_ref")
@@ -788,6 +788,9 @@ class TimeSkill(OVOSSkill):
             time_string = self.get_display_time(anchor_date=anchor_date)
 
         # speak it
+        if takes_other_sentence(current_time, self.lang):
+            dialog = "time_future_other" if dialog == "time_future" \
+                else "time_current_other"
         self.speak_dialog(dialog, {"time": current_time})
 
         # and briefly show the time

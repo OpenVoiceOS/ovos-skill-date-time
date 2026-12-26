@@ -2,7 +2,6 @@
 for other locales and for dates relative to a reference day."""
 import datetime
 import unittest
-from pathlib import Path
 from unittest import mock
 
 from chronologia.spoken import UnsupportedForm
@@ -64,15 +63,6 @@ class TestSpeech(unittest.TestCase):
         half_past = DT.replace(hour=15, minute=30)
         self.assertEqual(spoken_time(half_past, "tr-TR", use_24hour=False),
                          "öğleden sonra üç buçuk")
-
-    def test_no_basque_sentence_adds_an_ending_or_a_singular_verb(self):
-        # the spoken time has its ending: "hirurak", and "da" is only for one
-        # o'clock (Euskaltzaindia, 35. araua)
-        dialogs = Path(__file__).parents[2] / "locale" / "eu-ES" / "dialog"
-        for name, sentences in (("time_current", {"orain {time}"}),
-                                ("time_future", {"{time} izango dira"})):
-            text = (dialogs / f"{name}.dialog").read_text(encoding="utf-8")
-            self.assertEqual(set(text.splitlines()), sentences, name)
 
     def test_a_clock_form_chronologia_does_not_write_comes_from_ovos_date_parser(self):
         refuse = mock.Mock(side_effect=UnsupportedForm("en-US", "time", "a test"))
