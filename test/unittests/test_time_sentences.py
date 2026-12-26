@@ -10,6 +10,9 @@
   Correio Braziliense).
 - Galician: "Son as catro" (RAG, 'hora'), "a unha, dúas, tres" (IES Salvador de
   Madariaga). No source gives the verb of "a unha".
+- Italian: "è l'una e mezza" (De Mauro, 'mezzo'), "Sono le 2 di notte",
+  "È mezzogiorno", "È mezzanotte" (Berlitz), "sono le dieci meno un q."
+  (Treccani, 'quarto').
 - Aragonese: "As tres oradas", "Diez d'as cuatro" (El aragonés en el aula 1),
   "la una d'a maitinada" (an.wikipedia.org). No source gives the verb.
 - Danish: "Klokken er 10 minutter over 12" (nyidanmark.dk), "klokken er halv
@@ -199,6 +202,21 @@ def _sentences(skill, lang, dialog, clock, hour, minute=0):
      {"Ahora mismo es la una de la tarde", "La hora es la una de la tarde",
       "Es la una de la tarde"},
      {"será la una de la tarde"}),
+    ("it-IT", "half", 0, 0, {"È mezzanotte"}, {"Sarà mezzanotte"}),
+    ("it-IT", "half", 1, 0, {"È l'una di notte"}, {"Sarà l'una di notte"}),
+    ("it-IT", "half", 2, 0, {"Sono le due di notte"},
+     {"Saranno le due di notte"}),
+    ("it-IT", "half", 12, 0, {"È mezzogiorno"}, {"Sarà mezzogiorno"}),
+    ("it-IT", "half", 12, 30, {"È mezzogiorno e mezza"},
+     {"Sarà mezzogiorno e mezza"}),
+    ("it-IT", "half", 13, 0, {"È l'una del pomeriggio"},
+     {"Sarà l'una del pomeriggio"}),
+    ("it-IT", "half", 14, 35, {"Sono le due e trentacinque del pomeriggio"},
+     {"Saranno le due e trentacinque del pomeriggio"}),
+    ("it-IT", "full", 1, 0, {"È l'una"}, {"Sarà l'una"}),
+    ("it-IT", "full", 1, 20, {"È l'una e venti"}, {"Sarà l'una e venti"}),
+    ("it-IT", "full", 13, 0, {"Sono le tredici"}, {"Saranno le tredici"}),
+    ("it-IT", "full", 21, 0, {"Sono le ventuno"}, {"Saranno le ventuno"}),
     ("an", "half", 0, 0,
      {"Agora mesmo son las doce oradas d'a maitinada",
       "Son las doce oradas d'a maitinada"},

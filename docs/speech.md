@@ -47,7 +47,7 @@ The skill reads the date in a request with chronologia. It writes the time, the 
 | `full` | fourteen thirty-five | 14:35 |
 | `half`, or any other value | twenty-five to three in the afternoon | 2:35 PM |
 
-Catalan, Galician and Spanish take the time with its article, "las dos". The writer gives it with `standalone=True`.
+Catalan, Galician, Italian and Spanish take the time with its article, "las dos". The writer gives it with `standalone=True`.
 
 Some languages have a second set of sentences, `time_current_other.dialog` and `time_future_other.dialog`. `OTHER_SENTENCE` in `speech.py` holds one regular expression for each language. A spoken time that matches it takes the second set:
 
@@ -59,6 +59,7 @@ Some languages have a second set of sentences, `time_current_other.dialog` and `
 | Danish | noon on the 12-hour clock | no "klokken" |
 | Finnish | midnight and noon on the 12-hour clock | no "kello" |
 | Galician | the times that start with "a unha" | "é", not "son" |
+| Italian | the times that start with "l'una", "mezzogiorno" or "mezzanotte" | "è", not "sono" |
 | Persian | midnight and noon on the 12-hour clock | no "ساعت" |
 | Portuguese | the times that start with "uma", "meio-dia" or "meia-noite", and "zero hora" in Brazil | "é", not "são" |
 | Spanish | the times that start with "la una" or "un cuarto para" | "es", not "son" |
