@@ -47,6 +47,14 @@ The skill reads the date in a request with chronologia. It writes the time, the 
 | `full` | fourteen thirty-five | 14:35 |
 | `half`, or any other value | twenty-five to three in the afternoon | 2:35 PM |
 
+Three languages have a second set of sentences, `time_current_other.dialog` and `time_future_other.dialog`. `OTHER_SENTENCE` in `speech.py` lists the ends of the spoken times that take them:
+
+| Language | Times | Other sentence |
+| :--- | :--- | :--- |
+| Basque | one o'clock, and 00:00 on the 24-hour clock | the verb is "da", not "dira" |
+| Finnish | midnight and noon on the 12-hour clock | no "kello" |
+| Turkish | midnight and noon on the 12-hour clock | no "saat" |
+
 In the 12-hour form, the skill replaces "AM" with "A.M." in the spoken text.
 
 ## The reader
