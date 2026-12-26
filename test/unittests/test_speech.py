@@ -2,9 +2,10 @@
 for other locales and for dates relative to a reference day."""
 import datetime
 import unittest
+from pathlib import Path
 from unittest import mock
 
-from chronologia.spoken import UnsupportedForm, spoken_time as chronologia_time, writes
+from chronologia.spoken import UnsupportedForm
 from ovos_date_parser import nice_date, nice_time, nice_year
 
 from ovos_skill_date_time import speech
@@ -54,16 +55,32 @@ class TestSpeech(unittest.TestCase):
         self.assertEqual(spoken_time(DT, "en-US", use_24hour=False),
                          "twenty-five to three in the afternoon")
 
+    def test_basque_and_turkish_phrases_come_from_chronologia(self):
+        # Basque: Euskaltzaindia, 35. araua, "hamarrak hamar gutxi"
+        self.assertEqual(spoken_time(DT, "eu-ES", use_24hour=False),
+                         "arratsaldeko hirurak hogeita bost gutxi")
+        self.assertEqual(spoken_time(DT, "tr-TR", use_24hour=False),
+                         "öğleden sonra iki otuz beş")
+        half_past = DT.replace(hour=15, minute=30)
+        self.assertEqual(spoken_time(half_past, "tr-TR", use_24hour=False),
+                         "öğleden sonra üç buçuk")
+
+    def test_no_basque_sentence_adds_an_ending_or_a_singular_verb(self):
+        # the spoken time has its ending: "hirurak", and "da" is only for one
+        # o'clock (Euskaltzaindia, 35. araua)
+        dialogs = Path(__file__).parents[2] / "locale" / "eu-ES" / "dialog"
+        for name, sentences in (("time_current", {"orain {time}"}),
+                                ("time_future", {"{time} izango dira"})):
+            text = (dialogs / f"{name}.dialog").read_text(encoding="utf-8")
+            self.assertEqual(set(text.splitlines()), sentences, name)
+
     def test_a_clock_form_chronologia_does_not_write_comes_from_ovos_date_parser(self):
-        # chronologia writes eu-ES and tr-TR, but not their 12-hour phrase
-        for lang in ("eu-ES", "tr-TR"):
-            self.assertTrue(writes(lang), lang)
-            with self.assertRaises(UnsupportedForm):
-                chronologia_time(lang, DT.hour, DT.minute, clock="12h",
-                                 style="phrase", period=True)
-            self.assertEqual(spoken_time(DT, lang, use_24hour=False),
-                             nice_time(DT, lang=lang, speech=True, use_24hour=False,
-                                       use_ampm=True), lang)
+        refuse = mock.Mock(side_effect=UnsupportedForm("en-US", "time", "a test"))
+        with mock.patch.object(speech, "_time", refuse):
+            self.assertEqual(spoken_time(DT, "en-US", use_24hour=False),
+                             nice_time(DT, lang="en-US", speech=True,
+                                       use_24hour=False, use_ampm=True))
+        refuse.assert_called_once()
 
     def test_a_date_form_chronologia_does_not_write_comes_from_ovos_date_parser(self):
         # no shipped locale has such a date, so the writer is made to refuse it

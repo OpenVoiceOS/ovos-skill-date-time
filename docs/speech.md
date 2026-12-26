@@ -7,11 +7,11 @@ verify: python docs/check_examples.py
 see: settings.md, testing.md
 -->
 
-The skill reads the date in a request with chronologia. It writes the time, the date, the year and the number of days with the functions in `speech.py`, and each other spoken value with an `ovos_date_parser.nice_*` function. With the clock frozen at Wednesday 4 March 2026, 14:35, Europe/Lisbon, and a 12-hour session, the en-US skill fills the slots like this with chronologia 0.66.0a1:
+The skill reads the date in a request with chronologia. It writes the time, the date, the year and the number of days with the functions in `speech.py`, and each other spoken value with an `ovos_date_parser.nice_*` function. With the clock frozen at Wednesday 4 March 2026, 14:35, Europe/Lisbon, and a 12-hour session, the en-US skill fills the slots like this with chronologia 0.74.0a1:
 
 ```text
 "what time is it"                          -> time     = twenty-five to three in the afternoon
-"what's the date today"                    -> date     = Wednesday March fourth twenty twenty-six
+"what's the date today"                    -> date     = Wednesday, March fourth twenty twenty-six
 "what day of the week is it"               -> weekday  = Wednesday
 "what day of the week is march twentieth"  -> weekday  = Friday
 "what month is it"                         -> month    = March

@@ -90,7 +90,7 @@ _EFFECTS = {
     "what_day_is_it.intent": {
         "dialog": "date",
         "slot": "date",
-        "value": spoken_date(_LOCAL_DT, LANG),
+        "value": spoken_date(_LOCAL_DT, LANG, standalone=True),
     },
     "what_month_is_it.intent": {
         "dialog": "month_current",

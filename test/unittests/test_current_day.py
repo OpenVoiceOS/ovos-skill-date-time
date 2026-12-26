@@ -66,7 +66,7 @@ class TestCurrentDay(unittest.TestCase):
             key, data = self._ask(utterance)
             self.assertEqual(key, "date", utterance)
             self.assertEqual(data["date"],
-                             "Sunday September twenty-seventh twenty twenty-six",
+                             "Sunday, September twenty-seventh twenty twenty-six",
                              utterance)
 
     def test_a_day_word_in_the_request_is_not_an_offset(self):
