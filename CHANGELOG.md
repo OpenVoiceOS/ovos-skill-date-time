@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.14.7a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.7a1) (2026-12-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.6a2...1.14.7a1)
+
+**Merged pull requests:**
+
+- fix: follow the spoken forms of chronologia 0.74 and repair Basque and Turkish time sentences [\#557](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/557) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.14.6a2](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.6a2) (2026-12-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.6a1...1.14.6a2)
@@ -364,10 +372,6 @@
 ## [1.11.0a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.11.0a1) (2026-09-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.10.10a4...1.11.0a1)
-
-**Merged pull requests:**
-
-- feat\(locale\): de-DE current\_date, the six "?"-terminated forms as an addition [\#438](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/438) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.10.10a4](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.10.10a4) (2026-09-28)
 
