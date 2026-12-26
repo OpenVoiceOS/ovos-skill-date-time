@@ -90,8 +90,9 @@ def test_bare_time_question_speaks_the_time_es_es():
                               "what_time_is_it")
         after = now_local()
         meta = speak.data["meta"]
-        assert meta["dialog"] == "time_current", (
-            f"expected time_current, got {meta['dialog']!r}"
+        # "es la una" is in time_current_other
+        assert meta["dialog"] in ("time_current", "time_current_other"), (
+            f"expected a time_current dialog, got {meta['dialog']!r}"
         )
         # the clock can pass a minute boundary during the round trip
         expected = {spoken_time(dt, "es-ES", use_24hour=h24)
