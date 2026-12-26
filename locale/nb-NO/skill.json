@@ -1,0 +1,22 @@
+{
+  "skill_id": "ovos-skill-date-time.openvoiceos",
+  "source": "https://github.com/OpenVoiceOS/ovos-skill-date-time",
+  "name": "Dato og tid",
+  "description": "Få klokkeslett, dato og ukedag",
+  "examples": [
+    "Hva er klokka?",
+    "Fortell meg ukedagen",
+    "Hvor mange dager til 17. mai",
+    "Hva er datoen?",
+    "Vis meg tiden",
+    "Hvilken ukedag er 1. januar?",
+    "Hva er klokka i Paris?"
+  ],
+  "tags": [
+    "klokke",
+    "dato",
+    "tid",
+    "spørsmål",
+    "informasjon"
+  ]
+}

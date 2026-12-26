@@ -1,0 +1,17 @@
+hva er klokka om {number:offset} minutt
+hva er klokka om {number:offset} minutt i {location}
+hva er klokka om {number:offset} minutter
+hva er klokka om {number:offset} minutter i {location}
+hva er klokka om {number:offset} sekund
+hva er klokka om {number:offset} sekund i {location}
+hva er klokka om {number:offset} sekunder
+hva er klokka om {number:offset} sekunder i {location}
+hva er klokka om {number:offset} time
+hva er klokka om {number:offset} time i {location}
+hva er klokka om {number:offset} timer
+hva er klokka om {number:offset} timer i {location}
+hva blir klokka om {number:offset} (minutter|timer) i {location}
+hva viser klokka om {number:offset} (minutter|timer)
+hva er klokka om {number:offset} (minutter|timer) fra nå
+hva er klokka om et par timer
+hva er klokka om en time

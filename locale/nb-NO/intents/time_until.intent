@@ -1,0 +1,40 @@
+hvor lang tid er det igjen før {date:date}
+hvor lang tid er det igjen til {date:date}
+hvor mange dager er det igjen før {date:date}
+hvor mange dager er det igjen til {date:date}
+hvor mange timer er det igjen før {date:date}
+hvor mange timer er det igjen til {date:date}
+hvor mange uker er det igjen før {date:date}
+hvor mange uker er det igjen til {date:date}
+hvor mye tid har vi før {date:date}
+hvor mye tid har vi til {date:date}
+hvor lenge er det igjen før {date:date}
+hvor lenge er det igjen til {date:date}
+hvor lenge er det til {date:date}
+hvor langt unna er {date:date}
+hvor langt unna er {date:date} fra i dag
+hvor langt unna er {date:date} fra nå
+hvor lenge siden var {date:date}
+hvor mange dager siden var {date:date}
+hvor mange dager fra nå er {date:date}
+når er {date:date}
+når var {date:date}
+når er neste {date:date}
+når er forrige {date:date}
+når var forrige {date:date}
+når var siste {date:date}
+når nøyaktig er {date:date}
+Hvor mange dager til {date:date}
+hvor mange dager må vi vente før {date:date}
+hvor lenge må jeg vente på at det blir {date:date}
+fortell meg hvor mange dager det er igjen til {date:date}
+hvor mange dager er det (mellom|imellom) {start} og {end}
+hvor mange dager (mellom|imellom) {start} og {end}
+hvor mange dager er det fra {start} til {end}
+hvor mange dager fra {start} til {end}
+hvor mange dager går det fra {start} til {end}
+hvor lang tid er det (mellom|imellom) {start} og {end}
+hvor lang tid er det fra {start} til {end}
+tell dagene (mellom|imellom) {start} og {end}
+tell dagene fra {start} til {end}
+antall dager (mellom|imellom) {start} og {end}
