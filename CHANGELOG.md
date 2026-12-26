@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.14.9a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.9a1) (2026-12-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.8a1...1.14.9a1)
+
+**Merged pull requests:**
+
+- fix: say one o'clock, noon and midnight with the right verb and article [\#562](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/562) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.14.8a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.8a1) (2026-12-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.7a1...1.14.8a1)
