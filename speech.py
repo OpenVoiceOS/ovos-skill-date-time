@@ -13,7 +13,7 @@ from ovos_date_parser import nice_date, nice_duration, nice_time, nice_year
 DAY_NOUN = {"an": ("día", "días")}
 
 # The writer gives these languages the time with its article: "las dos"
-ARTICLE_LANGS = ("ca", "es", "gl")
+ARTICLE_LANGS = ("ca", "es", "gl", "it")
 
 # The spoken times that take the sentences of time_*_other.dialog, as a regular
 # expression for the whole time. Romance: the verb is singular ("Es la una y
@@ -29,6 +29,7 @@ OTHER_SENTENCE = {"an": r"una\b.*",
                   "fa": r"ظهر|نیمه‌شب",
                   "fi": r"keskiyö|keskipäivä",
                   "gl": r"a unha\b.*",
+                  "it": r"(l'una|mezzogiorno|mezzanotte)\b.*",
                   "pt": r"(uma|meio-dia|meia-noite|zero hora)\b.*",
                   "tr": r"gece yarısı|öğle"}
 
