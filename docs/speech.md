@@ -47,12 +47,21 @@ The skill reads the date in a request with chronologia. It writes the time, the 
 | `full` | fourteen thirty-five | 14:35 |
 | `half`, or any other value | twenty-five to three in the afternoon | 2:35 PM |
 
-Three languages have a second set of sentences, `time_current_other.dialog` and `time_future_other.dialog`. `OTHER_SENTENCE` in `speech.py` lists the ends of the spoken times that take them:
+Catalan, Galician and Spanish take the time with its article, "las dos". The writer gives it with `standalone=True`.
+
+Some languages have a second set of sentences, `time_current_other.dialog` and `time_future_other.dialog`. `OTHER_SENTENCE` in `speech.py` holds one regular expression for each language. A spoken time that matches it takes the second set:
 
 | Language | Times | Other sentence |
 | :--- | :--- | :--- |
+| Aragonese | the times that start with "una" | "ye la", not "son las" |
 | Basque | one o'clock, and 00:00 on the 24-hour clock | the verb is "da", not "dira" |
+| Catalan | the times that start with "la una" or "un quart" | "és", not "són" |
+| Danish | noon on the 12-hour clock | no "klokken" |
 | Finnish | midnight and noon on the 12-hour clock | no "kello" |
+| Galician | the times that start with "a unha" | "é", not "son" |
+| Persian | midnight and noon on the 12-hour clock | no "ساعت" |
+| Portuguese | the times that start with "uma", "meio-dia" or "meia-noite", and "zero hora" in Brazil | "é", not "são" |
+| Spanish | the times that start with "la una" or "un cuarto para" | "es", not "son" |
 | Turkish | midnight and noon on the 12-hour clock | no "saat" |
 
 In the 12-hour form, the skill replaces "AM" with "A.M." in the spoken text.

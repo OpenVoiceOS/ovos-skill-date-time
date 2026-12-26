@@ -1,6 +1,7 @@
 """Spoken dates, times and years: the chronologia writer where it writes the
 language, ovos-date-parser for every other language and for relative dates."""
 import datetime
+import re
 from typing import Optional
 
 from chronologia.spoken import UnsupportedForm, spoken_date as _date, \
@@ -11,12 +12,25 @@ from ovos_date_parser import nice_date, nice_duration, nice_time, nice_year
 # "en 3 días" of locale/an/date.entity
 DAY_NOUN = {"an": ("día", "días")}
 
-# The ends of the spoken times that take the sentences of time_*_other.dialog.
-# Basque: the verb is singular ("ordu bata da", "hirurak dira"; Euskaltzaindia,
-# 35. araua). Finnish and Turkish: midnight and noon take no word for "o'clock"
-OTHER_SENTENCE = {"eu": ("ordu bata", "zero ordua"),
-                  "fi": ("keskiyö", "keskipäivä"),
-                  "tr": ("gece yarısı", "öğle")}
+# The writer gives these languages the time with its article: "las dos"
+ARTICLE_LANGS = ("ca", "es", "gl")
+
+# The spoken times that take the sentences of time_*_other.dialog, as a regular
+# expression for the whole time. Romance: the verb is singular ("Es la una y
+# diez", "É meio-dia"). Aragonese: the hour comes first only here, "diez d'a
+# una" is plural. Basque: the verb is "da" for "ordu bata" (Euskaltzaindia, 35.
+# araua) and for the singular noun "zero ordua". Danish, Finnish, Persian and
+# Turkish: midnight and noon take no word for "o'clock"
+OTHER_SENTENCE = {"an": r"una\b.*",
+                  "ca": r"(la una|un quart)\b.*",
+                  "da": r"middag",
+                  "es": r"(la una|un cuarto para)\b.*",
+                  "eu": r".*(ordu bata|zero ordua)",
+                  "fa": r"ظهر|نیمه‌شب",
+                  "fi": r"keskiyö|keskipäivä",
+                  "gl": r"a unha\b.*",
+                  "pt": r"(uma|meio-dia|meia-noite|zero hora)\b.*",
+                  "tr": r"gece yarısı|öğle"}
 
 
 def spoken_date(dt: datetime.datetime, lang: str,
@@ -45,13 +59,18 @@ def spoken_day_month(dt: datetime.datetime, lang: str) -> str:
     return ', '.join(nice_date(dt, lang=lang).split(', ')[:2])
 
 
+def _base(lang: str) -> str:
+    return lang.split("-")[0].lower()
+
+
 def spoken_time(dt: datetime.datetime, lang: str, use_24hour: bool) -> str:
     if writes(lang):
+        article = _base(lang) in ARTICLE_LANGS
         try:
             if use_24hour:
-                return _time(lang, dt.hour, dt.minute)
+                return _time(lang, dt.hour, dt.minute, standalone=article)
             return _time(lang, dt.hour, dt.minute, clock="12h",
-                         style="phrase", period=True)
+                         style="phrase", period=True, standalone=article)
         except UnsupportedForm:
             pass
     return nice_time(dt, lang=lang, speech=True, use_24hour=use_24hour,
@@ -59,7 +78,8 @@ def spoken_time(dt: datetime.datetime, lang: str, use_24hour: bool) -> str:
 
 
 def takes_other_sentence(time: str, lang: str) -> bool:
-    return time.endswith(OTHER_SENTENCE.get(lang.split("-")[0].lower(), ()))
+    times = OTHER_SENTENCE.get(_base(lang))
+    return times is not None and re.fullmatch(times, time) is not None
 
 
 def spoken_year(dt: datetime.datetime, lang: str) -> str:
@@ -73,7 +93,7 @@ def spoken_year(dt: datetime.datetime, lang: str) -> str:
 
 def spoken_days(count: int, lang: str) -> str:
     """A number of days, for example "sixteen days"."""
-    noun = DAY_NOUN.get(lang.split("-")[0].lower())
+    noun = DAY_NOUN.get(_base(lang))
     if noun:
         return f"{count} {noun[count != 1]}"
     return nice_duration(count * 86400, lang=lang).strip()
