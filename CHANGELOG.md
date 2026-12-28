@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.14.12a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.12a1) (2026-12-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.11a1...1.14.12a1)
+
+**Merged pull requests:**
+
+- fix: a date that is today has no distance [\#568](https://github.com/OpenVoiceOS/ovos-skill-date-time/pull/568) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.14.11a1](https://github.com/OpenVoiceOS/ovos-skill-date-time/tree/1.14.11a1) (2026-12-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-date-time/compare/1.14.10a1...1.14.11a1)
