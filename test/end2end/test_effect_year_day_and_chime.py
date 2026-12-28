@@ -6,16 +6,12 @@ matched and then spoke nothing would still pass. This suite drives the same
 real MiniCroft bus and asserts the actual consequence:
 
 - "what year is it" (en-US) must speak the ``year_current`` dialog with the
-  actual current year, computed by the test with ``spoken_year`` and not read
-  back from the skill.
+  year of the clock.
 - "che giorno del mese è oggi" (it-IT, ``what_day_is_it.intent``) must speak
-  the ``date`` dialog with exactly today's rendered date and weekday,
+  the ``date`` dialog with the date and weekday of the clock,
   exercising the skill's it-IT locale -- a default en-US boot only registers en-US intents.
-
-Both expectations use ``ovos_utils.time.now_local()``, the configured-timezone
-clock the handler renders with (``get_datetime`` -> ``now_local(tz)``). A naive
-``datetime.now()`` is the host clock: on a UTC host with the default
-America/Chicago configuration it is a day ahead from 00:00 to 05:00 UTC.
+- "qué hora es" (es-ES) must speak the ``time_current`` dialog with the time
+  of the clock.
 - the hourly chime is genuinely clock-driven: ``initialize()`` calls
   ``self.schedule_event(self._handle_play_hour_chime, ...)``.
   ``get_minicroft`` defaults ``enable_event_scheduler=False``
@@ -26,26 +22,28 @@ America/Chicago configuration it is a day ahead from 00:00 to 05:00 UTC.
   for itself during ``initialize()``, then invokes the same real handler
   and asserts the ``mycroft.audio.play_sound`` message it emits carries the
   configured chime file.
+
+The three spoken values are written by hand, for a clock that is frozen at
+Wednesday 4 March 2026, 14:35.
 """
+import datetime
 import os
 import time
+from unittest import mock
 
+import pytz
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
 from ovos_bus_client.util.scheduled_events.legacy import pending_migration_path
 from ovos_bus_client.util.scheduled_events.store import default_store_path
-from chronologia.spoken import spoken_date, spoken_year
-from ovos_skill_date_time.speech import spoken_time
-from ovos_utils.time import now_local
 from ovoscope import CaptureSession
 from ovoscope.routing import PIPELINE, TALLY, get_prototype_minicroft
 
 SKILL_ID = "ovos-skill-date-time.openvoiceos"
-
-
+FROZEN = pytz.timezone("Europe/Lisbon").localize(datetime.datetime(2026, 3, 4, 14, 35))
 
 def _speak_dialog(mc, utterance, lang, session_id, intent):
-    session = Session(session_id)
+    session = Session(session_id, time_format="half")
     session.lang = lang
     session.pipeline = PIPELINE
     msg = Message(
@@ -54,7 +52,8 @@ def _speak_dialog(mc, utterance, lang, session_id, intent):
         {"session": session.serialize(), "source": "A", "destination": "B"},
     )
     capture = CaptureSession(mc, eof_msgs=["ovos.utterance.handled"])
-    capture.capture(msg, timeout=30)
+    with mock.patch("ovos_skill_date_time.now_local", return_value=FROZEN):
+        capture.capture(msg, timeout=30)
     messages = capture.finish()
     TALLY.assert_routed(utterance, f"{SKILL_ID}:{intent}",
                         [m.msg_type for m in messages])
@@ -72,10 +71,7 @@ def test_current_year_speaks_actual_year_en_us():
         assert meta["dialog"] == "year_current", (
             f"expected year_current, got {meta['dialog']!r}"
         )
-        expected_year = spoken_year("en-US", now_local().year)
-        assert meta["data"]["year"] == expected_year, (
-            f"expected year {expected_year!r}, got {meta['data']!r}"
-        )
+        assert meta["data"]["year"] == "twenty twenty-six", meta["data"]
     finally:
         mc.stop()
 
@@ -85,21 +81,13 @@ def test_bare_time_question_speaks_the_time_es_es():
     # for an offset instead of telling the time
     mc = get_prototype_minicroft([SKILL_ID], lang="es-ES", max_wait=150)
     try:
-        before = now_local()
         speak = _speak_dialog(mc, "qué hora es", "es-ES", "e2e-time-es",
                               "what_time_is_it")
-        after = now_local()
         meta = speak.data["meta"]
-        # "es la una" is in time_current_other
-        assert meta["dialog"] in ("time_current", "time_current_other"), (
-            f"expected a time_current dialog, got {meta['dialog']!r}"
+        assert meta["dialog"] == "time_current", (
+            f"expected time_current, got {meta['dialog']!r}"
         )
-        # the clock can pass a minute boundary during the round trip
-        expected = {spoken_time(dt, "es-ES", use_24hour=h24)
-                    for dt in (before, after) for h24 in (True, False)}
-        assert meta["data"]["time"] in expected, (
-            f"expected one of {sorted(expected)!r}, got {meta['data']!r}"
-        )
+        assert meta["data"]["time"] == "las tres menos veinticinco de la tarde", meta["data"]
     finally:
         mc.stop()
 
@@ -115,13 +103,7 @@ def test_current_day_speaks_the_date_it_it():
         assert meta["dialog"] == "date", (
             f"expected date, got {meta['dialog']!r}"
         )
-        now = now_local()
-        expected_date = spoken_date("it", day=now.day, month=now.month,
-                                    year=now.year, weekday=now.weekday(),
-                                    standalone=True)
-        assert meta["data"]["date"] == expected_date, (
-            f"expected date {expected_date!r}, got {meta['data']!r}"
-        )
+        assert meta["data"]["date"] == "mercoledì, quattro marzo duemilaventisei", meta["data"]
     finally:
         mc.stop()
 

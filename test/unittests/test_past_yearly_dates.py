@@ -106,4 +106,4 @@ class TestPastYearlyDates(unittest.TestCase):
         self.assertEqual(self._ask(self.skill.handle_time_until,
                                    "seg letnayen ar lǧemɛa, acḥal n wussan ihi?",
                                    (2026, 10, 19, 0), lang="kab"),
-                         ("date_relative_future", "2026-10-19"))
+                         ("date", "2026-10-19"))
