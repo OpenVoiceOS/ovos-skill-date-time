@@ -144,6 +144,24 @@ class TestTimeUntil(unittest.TestCase):
         self.assertEqual(key, "date_relative_past")
         self.assertEqual(data["date"], "Sunday April fifth twenty twenty-six")
 
+    def test_a_date_that_is_today_has_no_distance(self):
+        for lang, utterance in (("en-US", "how many days until september 27"),
+                                ("de-DE", "wie viele tage bis zum 27. september")):
+            with self.subTest(lang=lang), mock.patch.object(self.skill, "show_date") as show:
+                key, data = self._handle(Message("time_until", {"utterance": utterance}), lang)
+            self.assertEqual(key, "date")
+            self.assertNotIn("num_days", data)
+            show.assert_called_once()
+            self.assertEqual(show.call_args.args[0].date(), NOW.date())
+
+    def test_the_distance_counts_calendar_days_over_a_clock_change(self):
+        # Copenhagen moves its clock on 25 October 2026 and on 28 March 2027.
+        # By hand from 27 September: 3 + 31 + 30 + 31 + 31 + 28 + 31 + 5 = 190 days
+        with mock.patch.object(self.skill, "show_date"):
+            _, data = self._handle(Message(
+                "time_until", {"utterance": "how many days until april 5 2027"}))
+        self.assertEqual(data["num_days"], "one hundred ninety days")
+
     def test_both_phrasings_share_the_handler(self):
         # one date: the date and its distance from today
         message = Message("time_until", {"utterance": "how long until march 1 2027",

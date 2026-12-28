@@ -8,10 +8,9 @@ year queries.
 The effect tests below go further: routing alone passes even when a handler
 speaks the wrong dialog, speaks nothing, or speaks an untranslated key. Each
 effect test freezes the wall clock, pins the session timezone explicitly,
-computes the expected spoken line independently (from the shipped
-``.dialog`` template plus a value computed by the writer against
-the frozen, pinned-timezone datetime -- never read back from the skill's own
-speak call), and asserts the handler actually said that line.
+takes the expected line from the shipped ``.dialog`` template and a value
+written by hand from the calendar, and asserts the handler actually said that
+line.
 
 Run: pytest test/end2end/ -v
 """
@@ -22,8 +21,6 @@ from unittest import TestCase, mock
 import pytz
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
-from chronologia.spoken import spoken_year
-from ovos_skill_date_time.speech import spoken_date, spoken_time
 from ovoscope import CaptureSession
 from ovoscope.routing import PIPELINE, TALLY, get_prototype_minicroft
 
@@ -67,40 +64,34 @@ def _rendered_lines(dialog_name: str, slot: str, value: str) -> set:
     """Substitute ``value`` for ``{slot}`` in every line of a dialog file.
 
     Produces the set of exact strings the handler is allowed to have
-    spoken for this intent, given this independently-computed value.
+    spoken for this intent.
     """
     return {line.replace("{%s}" % slot, value) for line in _dialog_lines(dialog_name)}
 
 
-# The local datetime the frozen clock resolves to under the pinned timezone,
-# computed once so every expected value below derives from the SAME anchor.
-_LOCAL_DT = FROZEN_UTC.astimezone(pytz.timezone(PINNED_TZ))
-
-# Expected values, one per intent, from the skill's speech module with the
-# arguments the handler passes. The checks cover the anchor datetime, the
-# session timezone and the dialog file; the spoken text itself is pinned in
-# test_spoken_writers.py.
+# Expected values, one per intent, written by hand. 16:30 UTC is 12:30 in New
+# York (UTC-4 from 10 March 2024), and 15 March 2024 is a Friday.
 _EFFECTS = {
     "what_time_is_it.intent": {
         "dialog": "time_current",
         "slot": "time",
         # The 12-hour clock speaks the day period ("in the afternoon").
-        "value": spoken_time(_LOCAL_DT, LANG, use_24hour=False),
+        "value": "half past twelve in the afternoon",
     },
     "what_day_is_it.intent": {
         "dialog": "date",
         "slot": "date",
-        "value": spoken_date(_LOCAL_DT, LANG, standalone=True),
+        "value": "Friday, March fifteenth twenty twenty-four",
     },
     "what_month_is_it.intent": {
         "dialog": "month_current",
         "slot": "month",
-        "value": _LOCAL_DT.strftime("%B"),
+        "value": "March",
     },
     "what_year_is_it.intent": {
         "dialog": "year_current",
         "slot": "year",
-        "value": spoken_year(LANG, _LOCAL_DT.year),
+        "value": "twenty twenty-four",
     },
 }
 
@@ -117,7 +108,7 @@ class TestExpectedLinesDisjoint(TestCase):
     if two intents' rendered expected lines shared a member, a handler that
     spoke the WRONG one of the two dialogs would still pass its effect
     check. No MiniCroft boot needed; this only reads dialog templates plus
-    the values computed above.
+    the values above.
     """
 
     def test_pairwise_disjoint(self):
@@ -179,7 +170,7 @@ class TestIntentRouting(TestCase):
         self.assertTrue(
             any(utt in expected_lines for utt in spoken),
             f"expected one of {expected_lines!r} to be spoken for {utterance!r} "
-            f"(frozen {_LOCAL_DT.isoformat()} in {PINNED_TZ}), got {spoken!r}",
+            f"(frozen {FROZEN_UTC.isoformat()}, asked in {PINNED_TZ}), got {spoken!r}",
         )
 
     # --- what_time_is_it.intent ---

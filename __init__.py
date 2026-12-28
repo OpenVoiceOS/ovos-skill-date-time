@@ -852,18 +852,13 @@ class TimeSkill(OVOSSkill):
                 return  # failed in timezone lookup
 
         # speak it
-        if response_type == "simple":
+        num_days = (dt.date() - now.date()).days
+        if response_type == "simple" or num_days == 0:
             speak_date = spoken_date(dt, self.lang, standalone=True)
             self.speak_dialog("date", {"date": speak_date})
         elif response_type == "relative":
             speak_date = spoken_date(dt, self.lang)
-            # remove time data to get clean dates
-            day_date = dt.replace(hour=0, minute=0,
-                                  second=0, microsecond=0)
-            today_date = now.replace(hour=0, minute=0,
-                                     second=0, microsecond=0)
-            num_days = (day_date - today_date).days
-            if num_days >= 0:
+            if num_days > 0:
                 speak_num_days = writer.spoken_duration(self.lang, num_days * 86400)
                 self.speak_dialog("date_relative_future",
                                   {"date": speak_date,
