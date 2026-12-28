@@ -99,7 +99,7 @@ for name in ("docs/settings.md", "docs/speech.md"):
         check(name, f"time_format {time_format}", value,
               ask("what_time_is_it", "what time is it", time_format=time_format)["time"])
 
-for time_format, value in (("full", "14:35"), ("half", "2:35 PM")):
+for time_format, value in (("full", "14:35"), ("half", "2:35")):
     ask("what_time_is_it", "what time is it", time_format=time_format)
     check("docs/speech.md", f"shown time, {time_format}", True,
           value in page("docs/speech.md") and shown.get("ovos.mk1.display_time") == value)

@@ -24,8 +24,8 @@ import geocoder
 import pytz
 from ovos_bus_client.message import Message, dig_for_message
 from chronologia import extract_candidates, extract_duration, extract_timespan
-from ovos_date_parser import nice_time, \
-    date_time_format, nice_weekday, nice_month, nice_day, extract_holiday_date
+from chronologia import spoken as writer
+from chronologia.written import written_time
 from ovos_utils import classproperty
 from ovos_utils.log import LOG
 from ovos_utils.parse import fuzzy_match
@@ -39,8 +39,9 @@ from ovos_workshop.resource_files import ResourceFile
 from ovos_workshop.skills import OVOSSkill
 from timezonefinder import TimezoneFinder
 
-from ovos_skill_date_time.speech import spoken_date, spoken_day_month, spoken_days, \
-    spoken_time, spoken_year, takes_other_sentence
+from ovos_skill_date_time.screen import date_page, display_date
+from ovos_skill_date_time.speech import spoken_date, spoken_day_month, \
+    spoken_time, takes_other_sentence
 
 # the chronologia constructions that come back every year
 YEARLY = ("calendar_date", "holiday_ref")
@@ -123,14 +124,7 @@ class TimeSkill(OVOSSkill):
                                    no_gui_fallback=True)
 
     def initialize(self):
-        """Initialize the skill by pre-loading language settings and scheduling
-        the hourly chime.
-
-        This method is called automatically when the skill starts, preloading
-        language-related formatting for date and time and setting up the initial
-        scheduling for the hourly chime event.
-        """
-        date_time_format.cache(self.lang)
+        """Schedule the hourly chime."""
         self._schedule_hour_chime()
 
     def _handle_play_hour_chime(self, message: Message):
@@ -516,8 +510,15 @@ class TimeSkill(OVOSSkill):
         It is the next occurrence, and the last one in the past tense.
         """
         def read(anchor):
-            found = extract_holiday_date(utterance, self.lang, ref_date=anchor.date())
-            return (datetime.datetime.combine(found[0], datetime.time()), found[0]) if found else None
+            midnight = datetime.datetime.combine(anchor.date(), datetime.time())
+            spans = [candidate.span
+                     for candidate in extract_candidates(utterance, self.lang, midnight)
+                     if candidate.construction == "holiday_ref"]
+            if not spans:
+                return None
+            # gl "o día da semana do venres santo" is also the week of the holiday
+            start = min(spans, key=lambda span: span.width).start_datetime
+            return start, start.date()
 
         found = read(now)
         if found is None:
@@ -526,12 +527,6 @@ class TimeSkill(OVOSSkill):
         if start > now.replace(tzinfo=None) and self._is_past(utterance):
             day = last_yearly(read, now) or day
         return datetime.datetime.combine(day, now.timetz())
-
-    def _render_weekday(self, weekday_index: int) -> str:
-        """Render a localized weekday from a weekday index."""
-        reference_monday = datetime.datetime(2024, 1, 1)
-        return nice_weekday(reference_monday + datetime.timedelta(days=weekday_index),
-                            lang=self.lang)
 
     def _get_leap_year_query_scope(self, utterance: str) -> str:
         """Return whether the user asked about the current, next, or either year."""
@@ -744,10 +739,8 @@ class TimeSkill(OVOSSkill):
         dt = self.get_datetime(location, anchor_date)
         if not dt:
             return None
-        return nice_time(dt, lang=self.lang,
-                         speech=False,
-                         use_24hour=self.use_24hour,  # session aware
-                         use_ampm=not self.use_24hour)
+        return written_time(self.lang, dt.hour, dt.minute,
+                            clock="24h" if self.use_24hour else "12h")  # session aware
 
     def get_display_date(self, location: str = None,
                          anchor_date: datetime.datetime = None) -> str:
@@ -761,15 +754,7 @@ class TimeSkill(OVOSSkill):
             str: A string representing the formatted date.
         """
         dt = self.get_datetime(location, anchor_date)
-        fmt = self.date_format  # Session aware
-        if fmt == 'MDY':
-            return dt.strftime("%-m/%-d/%Y")
-        elif fmt == 'YMD':
-            return dt.strftime("%-Y/%-m/%d")
-        elif fmt == 'YDM':
-            return dt.strftime("%-Y/%-d/%m")
-        elif fmt == 'DMY':
-            return dt.strftime("%d/%-m/%-Y")
+        return display_date(dt, self.lang, self.date_format)  # Session aware
 
     ######################################################################
     # Time queries / display
@@ -879,13 +864,13 @@ class TimeSkill(OVOSSkill):
                                      second=0, microsecond=0)
             num_days = (day_date - today_date).days
             if num_days >= 0:
-                speak_num_days = spoken_days(num_days, self.lang)
+                speak_num_days = writer.spoken_duration(self.lang, num_days * 86400)
                 self.speak_dialog("date_relative_future",
                                   {"date": speak_date,
                                    "num_days": speak_num_days})
             else:
                 # if in the past, make positive before getting duration
-                speak_num_days = spoken_days(-num_days, self.lang)
+                speak_num_days = writer.spoken_duration(self.lang, -num_days * 86400)
                 self.speak_dialog("date_relative_past",
                                   {"date": speak_date,
                                    "num_days": speak_num_days})
@@ -917,7 +902,7 @@ class TimeSkill(OVOSSkill):
 
         The answer is always today: a request such as "was ist heute für ein
         Tag" names no other date, so the utterance is not parsed for one. A
-        language that ``nice_date`` cannot format gets the day through the
+        language that chronologia does not write gets the ISO date through the
         day_current dialog.
         """
         location = self._resolve_location(message.data.get("location"))
@@ -927,8 +912,8 @@ class TimeSkill(OVOSSkill):
             return
         try:
             spoken = spoken_date(now, self.lang, standalone=True)
-        except (KeyError, NotImplementedError):  # ovos-date-parser has no date format for the language
-            self.speak_dialog("day_current", {"day": nice_day(now, lang=self.lang)})
+        except writer.UnsupportedForm:
+            self.speak_dialog("day_current", {"day": now.date().isoformat()})
         else:
             self.speak_dialog("date", {"date": spoken})
         self.show_date(now, location=location)
@@ -983,20 +968,20 @@ class TimeSkill(OVOSSkill):
             return
         if dt.date() == now.date():
             self.speak_dialog("weekday_current",
-                              {"weekday": nice_weekday(now, lang=self.lang)})
+                              {"weekday": writer.spoken_date(self.lang, weekday=now.weekday())})
             return
         dialog = ("weekday_at_date_future" if dt.date() > now.date()
                   else "weekday_at_date_past")
         self.speak_dialog(dialog, {
             "date": spoken_date(dt, self.lang, now=now),
-            "weekday": nice_weekday(dt, lang=self.lang)})
+            "weekday": writer.spoken_date(self.lang, weekday=dt.weekday())})
 
     def _speak_weekday_match(self, dt, now, expected_weekday: int):
         """Answer whether a date falls on the weekday the user named."""
         data = {
             "date": spoken_date(dt, self.lang, now=now),
-            "weekday": self._render_weekday(expected_weekday),
-            "actual_weekday": nice_weekday(dt, lang=self.lang)
+            "weekday": writer.spoken_date(self.lang, weekday=expected_weekday),
+            "actual_weekday": writer.spoken_date(self.lang, weekday=dt.weekday())
         }
         matches = dt.weekday() == expected_weekday
         if dt.date() > now.date():
@@ -1035,7 +1020,7 @@ class TimeSkill(OVOSSkill):
                 "date": spoken_date(start, self.lang, now=now)})
             return
         self.speak_dialog("days_between", {
-            "num_days": spoken_days(num_days, self.lang),
+            "num_days": writer.spoken_duration(self.lang, num_days * 86400),
             "from_date": spoken_date(start, self.lang, now=now),
             "to_date": spoken_date(end, self.lang, now=now)})
 
@@ -1049,13 +1034,13 @@ class TimeSkill(OVOSSkill):
         """
         now = self.get_datetime()  # session aware
         self.speak_dialog("month_current",
-                          {"month": nice_month(now, lang=self.lang)})
+                          {"month": writer.spoken_date(self.lang, month=now.month)})
 
     @intent_handler("what_year_is_it.intent")
     def handle_current_year(self, message):
         now = self.get_datetime()  # session aware
         self.speak_dialog("year_current",
-                          {"year": spoken_year(now, self.lang)})
+                          {"year": writer.spoken_year(self.lang, now.year)})
 
     @intent_handler("date_future_weekend.intent")
     def handle_date_future_weekend(self, message):
@@ -1167,14 +1152,12 @@ class TimeSkill(OVOSSkill):
         self.gui.clear()
         self.gui['location_string'] = str(location)
         self.gui['date_string'] = self.get_display_date(anchor_date=dt)
-        self.gui['weekday_string'] = nice_weekday(dt, lang=self.lang)
+        weekday, month, day_month = date_page(dt, self.lang, self.date_format)
+        self.gui['weekday_string'] = weekday
         self.gui['day_string'] = dt.strftime('%d')
-        self.gui['month_string'] = nice_month(dt, lang=self.lang)
+        self.gui['month_string'] = month
         self.gui['year_string'] = dt.strftime("%Y")
-        if self.date_format == 'MDY':
-            self.gui['daymonth_string'] = f"{self.gui['month_string']} {self.gui['day_string']}"
-        else:
-            self.gui['daymonth_string'] = f"{self.gui['day_string']} {self.gui['month_string']}"
+        self.gui['daymonth_string'] = day_month
         self.gui.show_page('date')
 
     def show_time(self, display_time: str):
@@ -1183,6 +1166,8 @@ class TimeSkill(OVOSSkill):
         self.show_time_mark1(display_time)
 
     def show_time_mark1(self, display_time: str):
+        # the faceplate draws digits and the colon only
+        display_time = ":".join(re.findall(r"\d+", display_time))
         LOG.debug(f"Emitting ovos.mk1.display_time with time: {display_time}")
         message = dig_for_message() or Message("")
         self.bus.emit(message.forward("ovos.mk1.display_time", {"text": display_time}))

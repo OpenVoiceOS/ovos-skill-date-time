@@ -1,16 +1,9 @@
-"""Spoken dates, times and years: the chronologia writer where it writes the
-language, ovos-date-parser for every other language and for relative dates."""
+"""Spoken dates, times and lengths."""
 import datetime
 import re
 from typing import Optional
 
-from chronologia.spoken import UnsupportedForm, spoken_date as _date, \
-    spoken_time as _time, spoken_year as _year, writes
-from ovos_date_parser import nice_date, nice_duration, nice_time, nice_year
-
-# "one day", "days" for a language with no duration writer: Aragonese, as in
-# "en 3 días" of locale/an/date.entity
-DAY_NOUN = {"an": ("día", "días")}
+from chronologia.spoken import spoken_date as _date, spoken_time as _time
 
 # The writer gives these languages the time with its article: "las dos"
 ARTICLE_LANGS = ("ca", "es", "gl", "it")
@@ -37,27 +30,20 @@ OTHER_SENTENCE = {"an": r"una\b.*",
 def spoken_date(dt: datetime.datetime, lang: str,
                 now: Optional[datetime.datetime] = None,
                 standalone: bool = False) -> str:
-    """The date with its weekday. With ``now``, ovos-date-parser speaks
-    "today", "tomorrow" and drops the year it shares with ``now``.
+    """The date with its weekday. With ``now``, the day before, the day of and
+    the day after ``now`` are "yesterday", "today" and "tomorrow", and a date in
+    the year of ``now`` has no year.
     ``standalone`` gives the whole date when the sentence has no word before it."""
-    if now is None and writes(lang):
-        try:
-            return _date(lang, day=dt.day, month=dt.month, year=dt.year,
-                         weekday=dt.weekday(), standalone=standalone)
-        except UnsupportedForm:
-            pass
-    return nice_date(dt, lang=lang, now=now)
+    if now and abs((dt.date() - now.date()).days) <= 1:
+        return _date(lang, day=dt.day, month=dt.month, year=dt.year, now=now.date())
+    year = None if now and dt.year == now.year else dt.year
+    return _date(lang, day=dt.day, month=dt.month, year=year,
+                 weekday=dt.weekday(), standalone=standalone)
 
 
 def spoken_day_month(dt: datetime.datetime, lang: str) -> str:
     """The weekday, the day and the month, with no year."""
-    if writes(lang):
-        try:
-            return _date(lang, day=dt.day, month=dt.month,
-                         weekday=dt.weekday())
-        except UnsupportedForm:
-            pass
-    return ', '.join(nice_date(dt, lang=lang).split(', ')[:2])
+    return _date(lang, day=dt.day, month=dt.month, weekday=dt.weekday())
 
 
 def _base(lang: str) -> str:
@@ -65,36 +51,13 @@ def _base(lang: str) -> str:
 
 
 def spoken_time(dt: datetime.datetime, lang: str, use_24hour: bool) -> str:
-    if writes(lang):
-        article = _base(lang) in ARTICLE_LANGS
-        try:
-            if use_24hour:
-                return _time(lang, dt.hour, dt.minute, standalone=article)
-            return _time(lang, dt.hour, dt.minute, clock="12h",
-                         style="phrase", period=True, standalone=article)
-        except UnsupportedForm:
-            pass
-    return nice_time(dt, lang=lang, speech=True, use_24hour=use_24hour,
-                     use_ampm=not use_24hour)
+    article = _base(lang) in ARTICLE_LANGS
+    if use_24hour:
+        return _time(lang, dt.hour, dt.minute, standalone=article)
+    return _time(lang, dt.hour, dt.minute, clock="12h", style="phrase",
+                 period=True, standalone=article)
 
 
 def takes_other_sentence(time: str, lang: str) -> bool:
     times = OTHER_SENTENCE.get(_base(lang))
     return times is not None and re.fullmatch(times, time) is not None
-
-
-def spoken_year(dt: datetime.datetime, lang: str) -> str:
-    if writes(lang):
-        try:
-            return _year(lang, dt.year)
-        except UnsupportedForm:
-            pass
-    return nice_year(dt, lang=lang)
-
-
-def spoken_days(count: int, lang: str) -> str:
-    """A number of days, for example "sixteen days"."""
-    noun = DAY_NOUN.get(_base(lang))
-    if noun:
-        return f"{count} {noun[count != 1]}"
-    return nice_duration(count * 86400, lang=lang).strip()

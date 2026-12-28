@@ -26,7 +26,7 @@ A spoken time or date changes with the clock. `test/end2end/test_spoken_writers.
 3. It sends the utterance through the m2v intent pipeline of ovoscope and reads the `speak` messages.
 4. It compares the slot value in the message metadata with the value in `test/end2end/spoken_pin_rows.py`.
 
-The expected values in `spoken_pin_rows.py` come from the grammar of each locale, not from ovos-date-parser. Weekday and month names compare without letter case. Run one locale:
+The expected values in `spoken_pin_rows.py` come from the grammar of each locale, not from the writer. Weekday and month names compare without letter case. Run one locale:
 
 ```bash
 .venv/bin/python -m pytest test/end2end/test_spoken_writers.py -k en-US -q

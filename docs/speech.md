@@ -1,13 +1,13 @@
 # How the skill speaks the time and the date
 <!-- agent-hint
 covers: which writer speaks each slot (time, date, weekday, month, year, days until), the chronologia reader, the writer for each locale
-source: speech.py, __init__.py (get_spoken_time, handle_query_date, handle_weekday, handle_current_day), test/end2end/spoken_pin_rows.py
+source: speech.py, screen.py, __init__.py (get_spoken_time, handle_query_date, handle_weekday, handle_current_day), test/end2end/spoken_pin_rows.py
 generated: no
 verify: python docs/check_examples.py
 see: settings.md, testing.md
 -->
 
-The skill reads the date in a request with chronologia. It writes the time, the date, the year and the number of days with the functions in `speech.py`, and each other spoken value with an `ovos_date_parser.nice_*` function. With the clock frozen at Wednesday 4 March 2026, 14:35, Europe/Lisbon, and a 12-hour session, the en-US skill fills the slots like this with chronologia 0.74.0a1:
+The skill reads the date in a request with chronologia. It speaks each value with `chronologia.spoken` and shows each date and time with `chronologia.written`. With the clock frozen at Wednesday 4 March 2026, 14:35, Europe/Lisbon, and a 12-hour session, the en-US skill fills the slots like this:
 
 ```text
 "what time is it"                          -> time     = twenty-five to three in the afternoon
@@ -25,18 +25,16 @@ The skill reads the date in a request with chronologia. It writes the time, the 
 
 | Function | Slot | Dialog |
 | :--- | :--- | :--- |
-| `spoken_time` | `{time}` | `time_current`, `time_future` |
-| `spoken_date` | `{date}`, `{from_date}`, `{to_date}` | `date`, `date_relative_future`, `date_relative_past`, `days_between`, the weekday dialogs |
-| `spoken_day_month` | `{saturday_date}`, `{sunday_date}` | `date_future_weekend`, `date_last_weekend` |
-| `nice_weekday` | `{weekday}` | `weekday_current`, `weekday_at_date_future`, `weekday_at_date_past` |
-| `nice_month` | `{month}` | `month_current` |
-| `spoken_year` | `{year}` | `year_current` |
-| `spoken_days` | `{num_days}` | `date_relative_future`, `date_relative_past`, `days_between` |
-| `nice_day` | `{day}` | `day_current` |
+| `speech.spoken_time` | `{time}` | `time_current`, `time_future` |
+| `speech.spoken_date` | `{date}`, `{from_date}`, `{to_date}` | `date`, `date_relative_future`, `date_relative_past`, `days_between`, the weekday dialogs |
+| `speech.spoken_day_month` | `{saturday_date}`, `{sunday_date}` | `date_future_weekend`, `date_last_weekend` |
+| `chronologia.spoken.spoken_date` | `{weekday}`, `{month}` | the weekday dialogs, `month_current` |
+| `chronologia.spoken.spoken_year` | `{year}` | `year_current` |
+| `chronologia.spoken.spoken_duration` | `{num_days}` | `date_relative_future`, `date_relative_past`, `days_between` |
 
-`handle_current_day` uses `spoken_date`. When `nice_date` has no date format for the language, it raises `KeyError` or `NotImplementedError`, and the skill speaks `day_current` with `nice_day`.
+`handle_current_day` uses `speech.spoken_date`. For a language that chronologia does not write, the skill speaks `day_current` with the ISO date.
 
-`spoken_day_month` gives the weekday, the day and the month with no year. The `nice_date` fallback keeps the first two parts of the `nice_date` text, split at ", ".
+`spoken_day_month` gives the weekday, the day and the month with no year. `spoken_date` with a reference day gives "yesterday", "today" or "tomorrow" for the days beside it. A date in the year of the reference day has no year.
 
 ## The time
 
@@ -71,15 +69,9 @@ In the 12-hour form, the skill replaces "AM" with "A.M." in the spoken text.
 
 The skill imports `extract_candidates`, `extract_duration` and `extract_timespan` from chronologia. They find the date or the length of time in a request ("in two hours", "march twentieth"). 
 
-## The writer for each locale
+## The screens
 
-`spoken_time`, `spoken_date`, `spoken_day_month` and `spoken_year` call the chronologia writer when `chronologia.spoken.writes(lang)` is true. For each other locale, and when chronologia raises `UnsupportedForm`, they call `nice_time`, `nice_date` or `nice_year`. This command prints the locales that the installed chronologia writes:
-
-```bash
-python -c 'import os; from chronologia.spoken import writes; print([l for l in sorted(os.listdir("locale")) if writes(l)])'
-```
-
-A date with a reference day always goes to `nice_date`, which says "today" or "tomorrow" and drops the year that the date shares with the reference day. Each day count (`{num_days}`) uses `spoken_days`, which calls `nice_duration` for each language except Aragonese.
+`screen.py` writes the dates of the GUI and of the Mark 1 faceplate in the format of the language. Aragonese has no written date in chronologia, so it shows the ISO date and the spoken names. The faceplate draws digits and the colon only, so it gets "2:35".
 
 The 12- or 24-hour clock comes from the session `time_format`.
 

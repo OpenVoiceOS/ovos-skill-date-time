@@ -2,8 +2,8 @@
 
 "what day is it" and "what date is it" route to one intent. The handler speaks
 the ``date`` dialog with the weekday, the day, the month and the year of today,
-whatever date words the request holds. A language without a date format gets
-the day through the ``day_current`` dialog. The handler is called directly, so these tests check the answer, not intent
+whatever date words the request holds. A language with no writer gets
+the ISO date through the ``day_current`` dialog. The handler is called directly, so these tests check the answer, not intent
 routing (the golden utterances cover routing). "Now" is pinned so the answer
 is fixed.
 """
@@ -77,33 +77,10 @@ class TestCurrentDay(unittest.TestCase):
         self.assertTrue(data["date"].startswith("Sonntag"), data)
         self.assertIn("September", data["date"])
 
-    def test_a_language_the_parser_has_no_date_format_for_gets_the_day(self):
-        # "xx-XX" is no language: the real parser rejects it, nothing is mocked
+    def test_a_language_with_no_writer_gets_the_iso_date(self):
+        # "xx-XX" is no language
         key, data = self._ask("what day is it", lang="xx-XX")
-        self.assertEqual(key, "day_current")
-        self.assertEqual(data["day"], "27 September")
-
-    def test_either_error_of_the_parser_gets_the_day(self):
-        # ovos-date-parser raises KeyError today and NotImplementedError once
-        # it signals an unformattable language as nice_time does
-        for error in (KeyError("xx"),
-                      NotImplementedError("Unsupported language: xx")):
-            with self.subTest(error=type(error).__name__), \
-                    mock.patch("ovos_skill_date_time.speech.writes",
-                               return_value=False), \
-                    mock.patch("ovos_skill_date_time.speech.nice_date",
-                               side_effect=error):
-                key, data = self._ask("what day is it")
-                self.assertEqual(key, "day_current")
-                self.assertEqual(data["day"], "27 September")
-
-    def test_another_error_of_the_parser_is_not_hidden(self):
-        with mock.patch("ovos_skill_date_time.speech.writes",
-                        return_value=False), \
-                mock.patch("ovos_skill_date_time.speech.nice_date",
-                           side_effect=ValueError("bad date")):
-            with self.assertRaises(ValueError):
-                self._ask("what day is it")
+        self.assertEqual((key, data["day"]), ("day_current", "2026-09-27"))
 
 
 if __name__ == "__main__":

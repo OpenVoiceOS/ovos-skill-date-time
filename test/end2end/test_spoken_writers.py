@@ -1,4 +1,4 @@
-"""Pin the spoken slot values that the ovos-date-parser nice_* writers give.
+"""Pin the spoken slot values that the skill speaks.
 
 Each row sends one utterance through the m2v pipeline, with the clock frozen
 at Wednesday 2026-03-04 14:35 Europe/Lisbon and a 12-hour session, and checks
