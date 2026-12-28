@@ -15,8 +15,10 @@ Mycroft.Delegate {
     
     property bool horizontalMode: timeRoot.width > timeRoot.height ? 1 : 0
     property var horizontalFontWidth: horizontalMode ? rectGrid.implicitWidth / 2 - colons.implicitWidth : rectGrid.implicitWidth / 2
-    property var hourText: sessionData.time_string.split(":")[0]
-    property var minuteText: sessionData.time_string.split(":")[1]
+    // "18:30", "18.30" and "6:30 PM": the hour is before the last mark between two digits
+    property var timeParts: sessionData.time_string.match(/^(.*\d)\D(\d.*)$/)
+    property var hourText: timeParts[1]
+    property var minuteText: timeParts[2]
     
     onHourTextChanged: {
         hour.text = hourText

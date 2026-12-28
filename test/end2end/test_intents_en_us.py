@@ -9,7 +9,7 @@ The effect tests below go further: routing alone passes even when a handler
 speaks the wrong dialog, speaks nothing, or speaks an untranslated key. Each
 effect test freezes the wall clock, pins the session timezone explicitly,
 computes the expected spoken line independently (from the shipped
-``.dialog`` template plus a value computed by ``ovos_date_parser`` against
+``.dialog`` template plus a value computed by the writer against
 the frozen, pinned-timezone datetime -- never read back from the skill's own
 speak call), and asserts the handler actually said that line.
 
@@ -22,8 +22,8 @@ from unittest import TestCase, mock
 import pytz
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
-from ovos_date_parser import nice_month
-from ovos_skill_date_time.speech import spoken_date, spoken_time, spoken_year
+from chronologia.spoken import spoken_year
+from ovos_skill_date_time.speech import spoken_date, spoken_time
 from ovoscope import CaptureSession
 from ovoscope.routing import PIPELINE, TALLY, get_prototype_minicroft
 
@@ -95,12 +95,12 @@ _EFFECTS = {
     "what_month_is_it.intent": {
         "dialog": "month_current",
         "slot": "month",
-        "value": nice_month(_LOCAL_DT, lang=LANG),
+        "value": _LOCAL_DT.strftime("%B"),
     },
     "what_year_is_it.intent": {
         "dialog": "year_current",
         "slot": "year",
-        "value": spoken_year(_LOCAL_DT, LANG),
+        "value": spoken_year(LANG, _LOCAL_DT.year),
     },
 }
 

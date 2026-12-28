@@ -18,18 +18,18 @@ The skill reads the clock format and the date format from the session. Two skill
 | `full` | 24-hour | fourteen thirty-five |
 | `half`, or any other value | 12-hour | twenty-five to three in the afternoon |
 
-The same value selects the time on the GUI and on the Mark 1 faceplate (14:35 or 2:35 PM).
+The same value selects the time on the GUI (14:35 or 2:35 PM) and on the Mark 1 faceplate (14:35 or 2:35).
 
 ## Date format of the display
 
-The session `date_format` selects the date that the GUI and the Mark 1 faceplate show. The spoken date does not use it.
+The session `date_format` selects the order of the date that the GUI and the Mark 1 faceplate show. The language gives the marks between the numbers and the zeros in front of them. The spoken date does not use this key. In en-US:
 
 | `date_format` | 4 March 2026 |
 | :--- | :--- |
 | `MDY` | 3/4/2026 |
-| `DMY` | 04/3/2026 |
-| `YMD` | 2026/3/04 |
-| `YDM` | 2026/4/03 |
+| `DMY` | 4/3/2026 |
+| `YMD` | 2026/3/4 |
+| `YDM` | 2026/4/3 |
 
 ## The hourly chime
 

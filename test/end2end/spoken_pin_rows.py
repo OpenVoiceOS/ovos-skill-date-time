@@ -2,7 +2,7 @@
 
 The clock is frozen at Wednesday 2026-03-04 14:35 in Europe/Lisbon. Each
 expected value is written by hand from the locale grammar, not read back from
-ovos-date-parser. Every row is machine-written and needs_manual until a native
+the writer. Every row is machine-written and needs_manual until a native
 speaker of the locale confirms it.
 
 Row: (case, utterance, dialog, slot, expected). Cases: time, date, weekday,

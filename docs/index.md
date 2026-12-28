@@ -37,6 +37,5 @@ Say "what time is it". The skill speaks a line from `time_current.dialog` and fi
 | :--- | :--- |
 | [ovos-workshop](https://github.com/OpenVoiceOS/ovos-workshop) | the skill framework |
 | [chronologia](https://github.com/TigreGotico/chronologia) | reads the date or the length of time in a request |
-| [ovos-date-parser](https://github.com/OpenVoiceOS/ovos-date-parser) | speaks the times and dates in the answers |
 | [ovos-utterance-normalizer](https://github.com/OpenVoiceOS/ovos-utterance-normalizer) | normalizes the utterance of a request for a future time |
 | [timezonefinder](https://github.com/jannikmi/timezonefinder) | gets the timezone at the coordinates of a place |

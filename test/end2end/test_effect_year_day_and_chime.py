@@ -34,8 +34,8 @@ from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
 from ovos_bus_client.util.scheduled_events.legacy import pending_migration_path
 from ovos_bus_client.util.scheduled_events.store import default_store_path
-from chronologia.spoken import spoken_date
-from ovos_skill_date_time.speech import spoken_time, spoken_year
+from chronologia.spoken import spoken_date, spoken_year
+from ovos_skill_date_time.speech import spoken_time
 from ovos_utils.time import now_local
 from ovoscope import CaptureSession
 from ovoscope.routing import PIPELINE, TALLY, get_prototype_minicroft
@@ -72,7 +72,7 @@ def test_current_year_speaks_actual_year_en_us():
         assert meta["dialog"] == "year_current", (
             f"expected year_current, got {meta['dialog']!r}"
         )
-        expected_year = spoken_year(now_local(), "en-US")
+        expected_year = spoken_year("en-US", now_local().year)
         assert meta["data"]["year"] == expected_year, (
             f"expected year {expected_year!r}, got {meta['data']!r}"
         )

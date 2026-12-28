@@ -68,23 +68,23 @@ class TestTimeUntil(unittest.TestCase):
     def test_days_between_two_dates(self):
         key, data = self._ask("march 1 2027", "june 5 2027")
         self.assertEqual(key, "days_between")
-        self.assertEqual(data["num_days"], "ninety six days")
+        self.assertEqual(data["num_days"], "ninety-six days")
 
     def test_aragonese_counts_the_days(self):
         key, data = self._ask("1 de marzo de 2027", "5 de chunyo de 2027", "an")
-        self.assertEqual((key, data["num_days"]), ("days_between", "96 días"))
+        self.assertEqual((key, data["num_days"]), ("days_between", "novanta y seis días"))
         key, data = self._ask("1 de marzo de 2027", "2 de marzo de 2027", "an")
-        self.assertEqual((key, data["num_days"]), ("days_between", "1 día"))
+        self.assertEqual((key, data["num_days"]), ("days_between", "un día"))
 
     def test_aragonese_says_how_far_a_date_is(self):
         key, data = self._handle(Message(
             "time_until", {"utterance": "cuántas días quedan dica 1 de chinero de 2027"}), "an")
-        self.assertEqual((key, data["num_days"]), ("date_relative_future", "96 días"))
+        self.assertEqual((key, data["num_days"]), ("date_relative_future", "novanta y seis días"))
 
     def test_order_does_not_matter(self):
         key, data = self._ask("june 5 2027", "march 1 2027")
         self.assertEqual(key, "days_between")
-        self.assertEqual(data["num_days"], "ninety six days")
+        self.assertEqual(data["num_days"], "ninety-six days")
 
     def test_reversed_pair_fills_the_earlier_date_first(self):
         # a directional template ("Fra {from_date} til {to_date}") must not
@@ -93,9 +93,9 @@ class TestTimeUntil(unittest.TestCase):
         key, data = self._ask("june 5 2027", "march 1 2027")
         self.assertEqual(key, "days_between")
         self.assertEqual(data["from_date"],
-                         "monday, march first, twenty twenty seven")
+                         "Monday March first twenty twenty-seven")
         self.assertEqual(data["to_date"],
-                         "saturday, june fifth, twenty twenty seven")
+                         "Saturday June fifth twenty twenty-seven")
         self.assertEqual(data, forward)
 
     def test_across_new_year(self):
@@ -153,11 +153,11 @@ class TestTimeUntil(unittest.TestCase):
         self.assertEqual(key, "date_relative_future")
         self.assertEqual(data["date"], "Monday March first twenty twenty-seven")
         # 2026-09-27 to 2027-03-01 by hand: 4 days to october 1, then 31 + 30 + 31 + 31 + 28
-        self.assertEqual(data["num_days"].strip(), "one hundred and fifty five days")
+        self.assertEqual(data["num_days"].strip(), "one hundred fifty-five days")
         # two dates: the days between them
         key, data = self._ask("march 1 2027", "june 5 2027")
         self.assertEqual(key, "days_between")
-        self.assertEqual(data["num_days"], "ninety six days")
+        self.assertEqual(data["num_days"], "ninety-six days")
 
 
 if __name__ == "__main__":

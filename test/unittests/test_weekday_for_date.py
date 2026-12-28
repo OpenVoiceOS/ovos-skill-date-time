@@ -14,12 +14,18 @@ from unittest import mock
 
 import pytz
 from ovos_bus_client.message import Message
-from ovos_date_parser import extract_datetime, nice_date, nice_weekday
 from padacioso import IntentContainer
 
 SKILL_ID = "ovos-skill-date-time.openvoiceos"
 LOCALE_DIR = Path(__file__).parent.parent.parent / "locale"
 NOW = pytz.timezone("Europe/Copenhagen").localize(datetime(2026, 10, 17, 12, 0))
+
+
+def weekday_name(day, lang):
+    """The name in the entity file of the locale, which lists Monday first."""
+    lines = (LOCALE_DIR / lang / "weekday.entity").read_text(encoding="utf-8").splitlines()
+    return [line for line in lines if not line.startswith("#")][day.weekday()]
+
 
 # (lang, utterance, weekday the request names, Monday is 0; None when it names none
 # or asks which of several it is). Each phrasing was a what_weekday_is_it line
@@ -115,6 +121,8 @@ OTHER_DAY_QUESTIONS = [
     ("en-US", "does new year's eve fall on a thursday", date(2026, 12, 31), THURSDAY),
     ("en-US", "is christmas on a saturday", date(2026, 12, 25), 5),
     ("gl-ES", "o Día da Nai cae en xoves?", date(2027, 5, 2), THURSDAY),
+    # it reads as the holiday and as "the week of the holiday"
+    ("gl-ES", "dime o día da semana do día do traballador", date(2027, 5, 1), None),
     ("pt-BR", "o dia de Ano Novo vai cair numa quinta-feira", date(2027, 1, 1), THURSDAY),
     ("pt-PT", "o Dia de Ano Novo vai calhar a uma quinta-feira", date(2027, 1, 1), THURSDAY),
     ("sv-SE", "blir nyårsafton en torsdag", date(2026, 12, 31), THURSDAY),
@@ -187,11 +195,16 @@ class TestWeekdayForDate(unittest.TestCase):
                 mock.patch.object(type(self.skill), "lang",
                                   new_callable=mock.PropertyMock,
                                   return_value=lang), \
+                mock.patch("ovos_skill_date_time.spoken_date",
+                           side_effect=lambda dt, lang, now=None: dt.date()), \
                 mock.patch.object(self.skill, "speak_dialog") as speak:
             self.skill.handle_weekday(message)
         speak.assert_called_once()
         args = speak.call_args.args
         return args[0], (args[1] if len(args) > 1 else {})
+
+    def _check_weekday(self, spoken, day, lang, where=None):
+        self.assertEqual(spoken.casefold(), weekday_name(day, lang).casefold(), where)
 
     def _padacioso(self, utterance, lang="en-US"):
         """Answer for the slots padacioso binds from the locale's templates."""
@@ -271,13 +284,13 @@ class TestWeekdayForDate(unittest.TestCase):
                                 ("fa-IR", "15 مه چه روزی بود")):
             key, data = self._slotless(utterance, lang)
             self.assertEqual(key, "weekday_at_date_past", utterance)
-            self.assertEqual(data["weekday"], nice_weekday(datetime(2026, 5, 15), lang=lang))
+            self._check_weekday(data["weekday"], date(2026, 5, 15), lang)
 
     def test_a_persian_future_verb_is_not_the_past_verb_inside_it(self):
         # "khahad bud" (will be) ends in "bud" (was); 15 May 2027 is a Saturday
         key, data = self._slotless("15 مه چه روزی خواهد بود", "fa-IR")
         self.assertEqual(key, "weekday_at_date_future")
-        self.assertEqual(data["weekday"], nice_weekday(datetime(2027, 5, 15), lang="fa-IR"))
+        self._check_weekday(data["weekday"], date(2027, 5, 15), "fa-IR")
 
     def test_a_slotless_request_names_its_date(self):
         key, data = self._slotless("welcher wochentag ist morgen", "de-DE")
@@ -286,8 +299,6 @@ class TestWeekdayForDate(unittest.TestCase):
 
     def test_a_named_date_gets_its_weekday(self):
         key, data = self._padacioso("what weekday is christmas")
-        expected = extract_datetime("christmas", anchorDate=NOW, lang="en-US")
-        self.assertIsNotNone(expected)
         self.assertEqual(key, "weekday_at_date_future")
         self.assertEqual(data["weekday"], "Friday")
 
@@ -447,7 +458,7 @@ class TestWeekdayForDate(unittest.TestCase):
                           "what day of the week does 12/25/2024 land on"):
             key, data = self._slotless(utterance, "en-US")
             self.assertEqual(key, "weekday_at_date_past", utterance)
-            self.assertEqual(data["weekday"], nice_weekday(datetime(2024, 12, 25, 12), lang="en-US"))
+            self.assertEqual(data["weekday"], "Wednesday")
         key, data = self._slotless("is 12/25/2024 a friday", "en-US")
         self.assertEqual(key, "weekday_matches_date_past_no")
 
@@ -456,8 +467,7 @@ class TestWeekdayForDate(unittest.TestCase):
         key, data = self._slotless("what day of the week is october 28", "en-US")
         self.assertEqual(key, "weekday_at_date_future")
         self.assertEqual(data["weekday"], "Wednesday")
-        self.assertIn("twenty-eighth", data["date"])
-        self.assertNotIn("november", data["date"])
+        self.assertEqual(data["date"], date(2026, 10, 28))
 
     def test_an_article_that_opens_a_date_stays_a_number(self):
         for utterance in ("is the day after today a sunday",):
@@ -502,18 +512,15 @@ class TestWeekdayForDate(unittest.TestCase):
 
     def _check_other_day(self, rows):
         for lang, utterance, day, named in rows:
-            noon = datetime.combine(day, time(12))
-            actual = nice_weekday(noon, lang=lang)
             key, data = self._slotless(utterance, lang)
             if named is None:
-                self.assertEqual((key, data["weekday"]), ("weekday_at_date_future", actual),
+                self.assertEqual((key, data["date"]), ("weekday_at_date_future", day),
                                  (lang, utterance))
-                self.assertEqual(data["date"], nice_date(noon, lang=lang, now=NOW),
-                                 (lang, utterance))
+                self._check_weekday(data["weekday"], day, lang, (lang, utterance))
             else:
                 answer = "yes" if day.weekday() == named else "no"
                 self.assertEqual(key, f"weekday_matches_date_future_{answer}", (lang, utterance))
-                self.assertEqual(data["actual_weekday"], actual, (lang, utterance))
+                self._check_weekday(data["actual_weekday"], day, lang, (lang, utterance))
 
     def test_a_named_holiday_or_date_is_not_today(self):
         self._check_other_day(OTHER_DAY_QUESTIONS)
@@ -536,7 +543,7 @@ class TestWeekdayForDate(unittest.TestCase):
         for lang, utterance in PLAIN_WEEKDAY_QUESTIONS:
             key, data = self._slotless(utterance, lang)
             self.assertEqual(key, "weekday_current", (lang, utterance))
-            self.assertEqual(data["weekday"], nice_weekday(NOW, lang=lang), (lang, utterance))
+            self._check_weekday(data["weekday"], NOW, lang, (lang, utterance))
 
     def test_a_time_or_a_year_beside_a_weekday_names_that_weekday(self):
         friday = date(2026, 10, 23)  # the first Friday after the pinned Saturday
@@ -548,13 +555,12 @@ class TestWeekdayForDate(unittest.TestCase):
                                ("which day is it on monday 2027", monday)):
             key, data = self._slotless(utterance, "en-US")
             self.assertEqual(key, "weekday_at_date_future", utterance)
-            self.assertEqual(data["weekday"],
-                             nice_weekday(datetime.combine(day, time(12)), lang="en-US"), utterance)
+            self._check_weekday(data["weekday"], day, "en-US", utterance)
 
     def test_a_weekday_after_next_is_not_checked_against_the_time(self):
         key, data = self._slotless("what is the date next friday at 10", "en-US")
         self.assertEqual(key, "weekday_at_date_future")
-        self.assertEqual(data["weekday"], nice_weekday(datetime(2026, 10, 23), lang="en-US"))
+        self._check_weekday(data["weekday"], date(2026, 10, 23), "en-US")
 
     def test_a_danish_date_before_a_weekday_is_checked_against_it(self):
         # on a Thursday "4. juli" is 2027-07-04, a Sunday, and the weekday is the one to check
@@ -563,7 +569,7 @@ class TestWeekdayForDate(unittest.TestCase):
         self.assertEqual(day.weekday(), 6)
         key, data = self._slotless("lander 4. juli på en torsdag", "da-DK", thursday)
         self.assertEqual(key, "weekday_matches_date_future_no")
-        self.assertEqual(data["actual_weekday"], nice_weekday(datetime.combine(day, time(12)), lang="da-DK"))
+        self._check_weekday(data["actual_weekday"], day, "da-DK")
         key, _ = self._slotless("lander 4. juli på en søndag", "da-DK", thursday)
         self.assertEqual(key, "weekday_matches_date_future_yes")
 
@@ -585,8 +591,7 @@ class TestWeekdayForDate(unittest.TestCase):
             key, data = self._slotless("ist der 25.12.2024 ein mittwoch", "de-DE",
                                        self._thursday(hour))
             self.assertEqual(key, "weekday_matches_date_past_yes", hour)
-            self.assertEqual(data["actual_weekday"],
-                             nice_weekday(datetime.combine(day, time(12)), lang="de-DE"))
+            self._check_weekday(data["actual_weekday"], day, "de-DE")
             key, _ = self._slotless("ist der 25.12.2024 ein freitag", "de-DE",
                                     self._thursday(hour))
             self.assertEqual(key, "weekday_matches_date_past_no", hour)
@@ -605,12 +610,8 @@ class TestWeekdayForDate(unittest.TestCase):
             for hour in (9, 12, 16, 21):
                 key, data = self._slotless(utterance, lang, self._thursday(hour))
                 self.assertEqual(key, "weekday_at_date_future", (lang, utterance, hour))
-                self.assertEqual(data["weekday"],
-                                 nice_weekday(datetime.combine(monday, time(12)), lang=lang),
-                                 (lang, utterance, hour))
-                self.assertEqual(data["date"], nice_date(datetime.combine(monday, time(12)),
-                                                         lang=lang, now=self._thursday(hour)),
-                                 (lang, utterance, hour))
+                self._check_weekday(data["weekday"], monday, lang, (lang, utterance, hour))
+                self.assertEqual(data["date"], monday, (lang, utterance, hour))
 
     def test_todays_month_and_day_in_another_year_is_that_date(self):
         # 2027-10-22 is a Friday; the clock is on 2026-10-22
@@ -654,19 +655,18 @@ class TestWeekdayForDate(unittest.TestCase):
                         ("which date was friday at 3", latest(today, 4)),
                         ("what is the date next friday at 10", next_after_today(today, 4))):
                     key, data = self._slotless(utterance, "en-US", clock)
-                    expected = datetime.combine(day, time(12))
                     where = (utterance, clock.isoformat())
                     if day == today:
                         self.assertEqual(key, "weekday_current", where)
                         continue
                     self.assertIn(key, ("weekday_at_date_past", "weekday_at_date_future"), where)
-                    self.assertEqual(data["weekday"], nice_weekday(expected, lang="en-US"), where)
-                    self.assertEqual(data["date"], nice_date(expected, lang="en-US", now=clock), where)
+                    self._check_weekday(data["weekday"], day, "en-US", where)
+                    self.assertEqual(data["date"], day, where)
 
     def test_a_bare_weekday_in_the_past_tense_is_the_last_one(self):
         # 2026-10-22 is a Thursday; the Friday before it is 2026-10-16
         clock = NOW.tzinfo.localize(datetime(2026, 10, 22, 21, 0))
-        friday = datetime(2026, 10, 16, 12)
+        friday = date(2026, 10, 16)
         self.assertEqual(friday.weekday(), 4)
         for lang, utterance in (("en-US", "which date was friday at 3"),
                                 ("pt-PT", "que data foi sexta-feira às 3"),
@@ -675,7 +675,7 @@ class TestWeekdayForDate(unittest.TestCase):
                                 ("es-CO", "qué fecha fue el viernes a las 3")):
             key, data = self._slotless(utterance, lang, clock)
             self.assertEqual(key, "weekday_at_date_past", (lang, utterance))
-            self.assertEqual(data["date"], nice_date(friday, lang=lang, now=clock), (lang, utterance))
+            self.assertEqual(data["date"], friday, (lang, utterance))
 
     def test_a_weekday_still_to_come_keeps_the_next_occurrence(self):
         clock = NOW.tzinfo.localize(datetime(2026, 10, 22, 21, 0))
@@ -686,12 +686,12 @@ class TestWeekdayForDate(unittest.TestCase):
 
     def test_a_past_question_with_a_word_for_the_future_keeps_the_next_occurrence(self):
         # the first Friday after Saturday 17 October is 23 October
-        friday = datetime(2026, 10, 23, 12)
+        friday = date(2026, 10, 23)
         for lang, utterance in (("en-US", "what date was next friday"),
                                 ("pt-PT", "que data foi a próxima sexta-feira")):
             key, data = self._slotless(utterance, lang)
             self.assertEqual(key, "weekday_at_date_future", (lang, utterance))
-            self.assertEqual(data["date"], nice_date(friday, lang=lang, now=NOW), (lang, utterance))
+            self.assertEqual(data["date"], friday, (lang, utterance))
 
     def test_a_past_question_about_todays_weekday_is_today_at_any_hour(self):
         # 2026-10-23 is a Friday
@@ -704,10 +704,10 @@ class TestWeekdayForDate(unittest.TestCase):
 
     def test_a_weekday_at_a_clock_in_a_named_zone(self):
         # Friday 23 October 09:00 EST (-05:00) is 16:00 CEST (+02:00), the same day in Copenhagen
-        friday = datetime(2026, 10, 23, 12)
+        friday = date(2026, 10, 23)
         key, data = self._slotless("what date is friday at 9 am est")
         self.assertEqual(key, "weekday_at_date_future")
-        self.assertEqual(data["date"], nice_date(friday, lang="en-US", now=NOW))
+        self.assertEqual(data["date"], friday)
 
 
 if __name__ == "__main__":
