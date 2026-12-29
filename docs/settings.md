@@ -1,7 +1,7 @@
 # Session values and settings
 <!-- agent-hint
 covers: the 12- and 24-hour session time_format, the date_format of the display, the hourly chime settings
-source: __init__.py (use_24hour, get_display_date, play_hour_chime, hour_chime), settingsmeta.json
+source: __init__.py (use_24hour, get_display_date, play_hour_chime, hour_chime)
 generated: no
 verify: python docs/check_examples.py
 see: speech.md, timezone.md
