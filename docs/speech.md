@@ -36,6 +36,8 @@ The skill reads the date in a request with chronologia. It speaks each value wit
 
 `spoken_day_month` gives the weekday, the day and the month with no year. `spoken_date` with a reference day gives "yesterday", "today" or "tomorrow" for the days beside it. A date in the year of the reference day has no year.
 
+With `standalone=True` the date fits a dialog that has no article before it: German "Freitag, sechster März", Danish "fredag den sjette marts". The `weekday_at_date` dialogs put their own words before the date ("am", "den"), so they take the date without it.
+
 ## The time
 
 `get_spoken_time` calls `spoken_time`. The session `time_format` selects the clock (see [settings.md](settings.md)):

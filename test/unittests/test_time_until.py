@@ -93,9 +93,9 @@ class TestTimeUntil(unittest.TestCase):
         key, data = self._ask("june 5 2027", "march 1 2027")
         self.assertEqual(key, "days_between")
         self.assertEqual(data["from_date"],
-                         "Monday March first twenty twenty-seven")
+                         "Monday, March first twenty twenty-seven")
         self.assertEqual(data["to_date"],
-                         "Saturday June fifth twenty twenty-seven")
+                         "Saturday, June fifth twenty twenty-seven")
         self.assertEqual(data, forward)
 
     def test_across_new_year(self):
@@ -139,10 +139,10 @@ class TestTimeUntil(unittest.TestCase):
         with mock.patch.object(self.skill, "show_date"):
             key, data = self._handle(Message("time_until", {"utterance": "when is christmas"}))
             self.assertEqual(key, "date_relative_future")
-            self.assertEqual(data["date"], "Friday December twenty-fifth twenty twenty-six")
+            self.assertEqual(data["date"], "Friday, December twenty-fifth twenty twenty-six")
             key, data = self._handle(Message("time_until", {"utterance": "when was easter"}))
         self.assertEqual(key, "date_relative_past")
-        self.assertEqual(data["date"], "Sunday April fifth twenty twenty-six")
+        self.assertEqual(data["date"], "Sunday, April fifth twenty twenty-six")
 
     def test_a_date_that_is_today_has_no_distance(self):
         for lang, utterance in (("en-US", "how many days until september 27"),
@@ -169,7 +169,7 @@ class TestTimeUntil(unittest.TestCase):
         with mock.patch.object(self.skill, "show_date"):
             key, data = self._handle(message)
         self.assertEqual(key, "date_relative_future")
-        self.assertEqual(data["date"], "Monday March first twenty twenty-seven")
+        self.assertEqual(data["date"], "Monday, March first twenty twenty-seven")
         # 2026-09-27 to 2027-03-01 by hand: 4 days to october 1, then 31 + 30 + 31 + 31 + 28
         self.assertEqual(data["num_days"].strip(), "one hundred fifty-five days")
         # two dates: the days between them

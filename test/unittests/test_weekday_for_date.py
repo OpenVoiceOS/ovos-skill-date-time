@@ -196,7 +196,7 @@ class TestWeekdayForDate(unittest.TestCase):
                                   new_callable=mock.PropertyMock,
                                   return_value=lang), \
                 mock.patch("ovos_skill_date_time.spoken_date",
-                           side_effect=lambda dt, lang, now=None: dt.date()), \
+                           side_effect=lambda dt, lang, **_: dt.date()), \
                 mock.patch.object(self.skill, "speak_dialog") as speak:
             self.skill.handle_weekday(message)
         speak.assert_called_once()

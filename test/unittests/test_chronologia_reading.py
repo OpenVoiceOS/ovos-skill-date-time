@@ -96,7 +96,7 @@ class TestChronologiaReading(unittest.TestCase):
     def test_a_date_with_slashes_is_the_date_until_which_days_are_counted(self):
         clock, lang = self._patched("en-US", NOW)
         with clock, lang, mock.patch("ovos_skill_date_time.spoken_date",
-                                     side_effect=lambda dt, lang: dt.date().isoformat()), \
+                                     side_effect=lambda dt, lang, **_: dt.date().isoformat()), \
                 mock.patch.object(self.skill, "speak_dialog") as speak:
             self.skill.handle_time_until(Message("time_until",
                                                  {"utterance": "how many days until 12/25/2026"}))
@@ -107,7 +107,7 @@ class TestChronologiaReading(unittest.TestCase):
     def test_the_days_until_a_date_said_with_until(self):
         clock, lang = self._patched("hu-HU", NOW)
         with clock, lang, mock.patch("ovos_skill_date_time.spoken_date",
-                                     side_effect=lambda dt, lang: dt.date().isoformat()), \
+                                     side_effect=lambda dt, lang, **_: dt.date().isoformat()), \
                 mock.patch.object(self.skill, "speak_dialog") as speak:
             self.skill.handle_time_until(Message("time_until",
                                                  {"utterance": "hány nap van még október 31-ig"}))

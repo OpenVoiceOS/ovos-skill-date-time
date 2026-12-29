@@ -853,11 +853,10 @@ class TimeSkill(OVOSSkill):
 
         # speak it
         num_days = (dt.date() - now.date()).days
+        speak_date = spoken_date(dt, self.lang, standalone=True)
         if response_type == "simple" or num_days == 0:
-            speak_date = spoken_date(dt, self.lang, standalone=True)
             self.speak_dialog("date", {"date": speak_date})
         elif response_type == "relative":
-            speak_date = spoken_date(dt, self.lang)
             if num_days > 0:
                 speak_num_days = writer.spoken_duration(self.lang, num_days * 86400)
                 self.speak_dialog("date_relative_future",
@@ -974,7 +973,7 @@ class TimeSkill(OVOSSkill):
     def _speak_weekday_match(self, dt, now, expected_weekday: int):
         """Answer whether a date falls on the weekday the user named."""
         data = {
-            "date": spoken_date(dt, self.lang, now=now),
+            "date": spoken_date(dt, self.lang, now=now, standalone=True),
             "weekday": writer.spoken_date(self.lang, weekday=expected_weekday),
             "actual_weekday": writer.spoken_date(self.lang, weekday=dt.weekday())
         }
@@ -1012,12 +1011,12 @@ class TimeSkill(OVOSSkill):
         num_days = abs((end.date() - start.date()).days)
         if num_days == 0:
             self.speak_dialog("days_between_same", {
-                "date": spoken_date(start, self.lang, now=now)})
+                "date": spoken_date(start, self.lang, now=now, standalone=True)})
             return
         self.speak_dialog("days_between", {
             "num_days": writer.spoken_duration(self.lang, num_days * 86400),
-            "from_date": spoken_date(start, self.lang, now=now),
-            "to_date": spoken_date(end, self.lang, now=now)})
+            "from_date": spoken_date(start, self.lang, now=now, standalone=True),
+            "to_date": spoken_date(end, self.lang, now=now, standalone=True)})
 
     @intent_handler("what_month_is_it.intent")
     def handle_current_month(self, message):
