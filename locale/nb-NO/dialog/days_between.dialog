@@ -1,0 +1,2 @@
+Det er {num_days} mellom {from_date} og {to_date}
+Fra {from_date} til {to_date} er det {num_days}
