@@ -12,7 +12,7 @@ class TestSpeech(unittest.TestCase):
         # the chronologia writer joins the weekday with no comma
         self.assertEqual(spoken_date(DT, "pt-PT"),
                          "quarta-feira quatro de março de dois mil e vinte e seis")
-        self.assertEqual(spoken_day_month(DT, "pt-PT"), "quarta-feira quatro de março")
+        self.assertEqual(spoken_day_month(DT, "pt-PT"), "quarta-feira, quatro de março")
         self.assertEqual(spoken_time(DT, "pt-PT", use_24hour=True),
                          "catorze e trinta e cinco")
         self.assertEqual(spoken_time(DT, "pt-PT", use_24hour=False),
@@ -60,6 +60,12 @@ class TestSpeech(unittest.TestCase):
                          "Friday October twenty-third")
         self.assertEqual(spoken_date(datetime.datetime(2027, 1, 1), "en-US", now=now),
                          "Friday January first twenty twenty-seven")
+
+    def test_the_weekend_dialogs_have_no_article_before_the_date(self):
+        saturday = datetime.datetime(2026, 3, 7)
+        self.assertEqual(spoken_day_month(saturday, "de-DE"), "Samstag, siebter März")
+        self.assertEqual(spoken_day_month(saturday, "da-DK"), "lørdag den syvende marts")
+        self.assertEqual(spoken_day_month(saturday, "fr-FR"), "samedi sept mars")
 
     def test_aragonese(self):
         self.assertEqual(spoken_date(DT, "an", now=DT), "hue")

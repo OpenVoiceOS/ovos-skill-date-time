@@ -42,8 +42,8 @@ def spoken_date(dt: datetime.datetime, lang: str,
 
 
 def spoken_day_month(dt: datetime.datetime, lang: str) -> str:
-    """The weekday, the day and the month, with no year."""
-    return _date(lang, day=dt.day, month=dt.month, weekday=dt.weekday())
+    """The weekday, the day and the month, with no year and no word before it."""
+    return _date(lang, day=dt.day, month=dt.month, weekday=dt.weekday(), standalone=True)
 
 
 def _base(lang: str) -> str:
