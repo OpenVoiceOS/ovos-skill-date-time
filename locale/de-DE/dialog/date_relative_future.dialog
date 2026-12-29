@@ -1,4 +1,2 @@
-es ist {date} in {num_days}
-es ist {date} in {num_days} Tagen von heute an
-{date}, in {num_days}
+es ist {date}, {num_days} ab heute
 {date}, {num_days} ab heute

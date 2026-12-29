@@ -86,12 +86,15 @@ class TestDateWithoutArticle(unittest.TestCase):
         self.assertEqual(data["from_date"], "Freitag, sechster März")
         self.assertEqual(data["to_date"], "Freitag, fünfundzwanzigster Dezember")
 
-    def test_no_german_dialog_puts_an_article_before_the_distance(self):
-        path = os.path.join(self.skill.res_dir, "locale", "de-DE", "dialog",
-                            "date_relative_future.dialog")
-        with open(path, encoding="utf-8") as dialog:
-            for line in dialog:
-                self.assertNotIn("der {date}", line)
+    def test_the_german_distance_needs_no_dative(self):
+        # {num_days} is a nominative ("zwei Tage"), and "in", "vor" and "Tagen"
+        # beside it need or repeat a dative
+        for dialog in ("date_relative_future", "date_relative_past"):
+            path = os.path.join(self.skill.res_dir, "locale", "de-DE", "dialog",
+                                f"{dialog}.dialog")
+            with open(path, encoding="utf-8") as lines:
+                for line in lines:
+                    self.assertNotRegex(line, r"(?i)\b(in|vor) \{num_days\}|Tagen|der \{date\}")
 
 
 if __name__ == "__main__":
